@@ -1632,6 +1632,14 @@
   --kb-cutout-size: 79%;
 }
 
+/* Photos uploaded for a topic in the CMS fill the frame; ingredient cut-outs keep their margin. */
+.kb-main
+  :is(.kb-topic-image, .kb-detail-figure:not(.kb-ingredient-figure))
+  > img[src*="/knowledge-base/kb-"] {
+  object-fit: cover;
+  padding: 0;
+}
+
 /* Ingredient portraits: the backdrop fades fully before every artwork edge. */
 .kb-detail-figure.kb-ingredient-figure {
   --kb-cutout-size: 92%;
