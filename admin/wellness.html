@@ -173,6 +173,16 @@
                         <input type="text" id="f-slug" class="field-input font-mono" placeholder="sleep">
                         <p class="field-hint">ตัวอักษรอังกฤษตัวเล็ก ตัวเลข และขีดกลางเท่านั้น</p>
                     </div>
+                    <div>
+                        <label class="field-label">รูปภาพหลัก</label>
+                        <input type="hidden" id="f-featuredImageUrl">
+                        <div data-image-picker="f-featuredImageUrl" data-hint="ไม่ใส่ก็ได้ ระบบจะใช้รูปส่วนผสมในหัวข้อแทน"></div>
+                    </div>
+                    <div>
+                        <label class="field-label">รูปสำหรับแชร์โซเชียล (OG)</label>
+                        <input type="hidden" id="f-ogImageUrl">
+                        <div data-image-picker="f-ogImageUrl" data-hint="ไม่ใส่ก็ได้ ระบบจะใช้รูปภาพหลักแทน"></div>
+                    </div>
                 </div>
             </div>
 
@@ -256,6 +266,7 @@
 
     <script src="./js/sidebar.js"></script>
     <script src="./js/wellness-admin.js"></script>
+    <script src="./js/kb-image-picker.js"></script>
 
     <script>
         window.addEventListener('DOMContentLoaded', () => {

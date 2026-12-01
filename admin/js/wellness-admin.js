@@ -388,8 +388,39 @@ function switchTab(tab) {
     if (tab === 'preview') renderPreview();
 }
 
+// รูปที่หน้าเว็บแสดงแทนอยู่ เมื่อหัวข้อยังไม่ได้ใส่รูปเอง — อ่านจากหน้าเว็บจริงเพื่อให้ตรงกับที่ผู้ชมเห็น
+function setAutoImages(images) {
+    for (const [field, url] of Object.entries(images)) {
+        const host = document.querySelector(`[data-image-picker="${field}"]`);
+        if (host) host.dataset.autoImage = url || '';
+    }
+    document.dispatchEvent(new Event('cw:refresh'));
+}
+
+async function showAutoImages(topic) {
+    if (topic.publicationStatus !== 'PUBLISHED' || (topic.featuredImageUrl && topic.ogImageUrl)) return;
+    const page = async path => {
+        const res = await fetch(path, { cache: 'no-store' });
+        return res.ok ? new DOMParser().parseFromString(await res.text(), 'text/html') : null;
+    };
+    try {
+        const path = `/th/wellness/${encodeURIComponent(topic.slug)}/`;
+        const [hub, detail] = await Promise.all([page('/th/wellness/'), page(path)]);
+        // เปิดหัวข้ออื่นไปแล้วระหว่างโหลด
+        if (!currentEditing || currentEditing.id !== topic.id) return;
+        const card = [...(hub?.querySelectorAll('.kb-topic-card') || [])].find(a => a.dataset.slug === topic.slug);
+        setAutoImages({
+            'f-featuredImageUrl': topic.featuredImageUrl ? '' : card?.querySelector('img')?.getAttribute('src'),
+            'f-ogImageUrl': topic.ogImageUrl ? '' : detail?.querySelector('meta[property="og:image"]')?.getAttribute('content')
+        });
+    } catch (error) {
+        console.warn('อ่านรูปอัตโนมัติจากหน้าเว็บไม่สำเร็จ', error);
+    }
+}
+
 async function openPanel(id, tab) {
     clearForm();
+    setAutoImages({ 'f-featuredImageUrl': '', 'f-ogImageUrl': '' });
 
     if (id) {
         try {
@@ -401,6 +432,7 @@ async function openPanel(id, tab) {
             return;
         }
         fillForm(currentEditing);
+        void showAutoImages(currentEditing);
         document.getElementById('panelTitle').innerText = `แก้ไข: ${currentEditing.nameTh}`;
     } else {
         currentEditing = null;
@@ -451,7 +483,7 @@ function renderPanelStatus() {
 
 function clearForm() {
     SEO_FIELDS.forEach(f=>setValue('f-'+f,''));
-    ['f-nameTh', 'f-nameEn', 'f-slug', 'f-descriptionTh', 'f-descriptionEn',
+    ['f-nameTh', 'f-nameEn', 'f-slug', 'f-featuredImageUrl', 'f-ogImageUrl', 'f-descriptionTh', 'f-descriptionEn',
      'f-seoTitleTh', 'f-seoTitleEn', 'f-metaDescriptionTh', 'f-metaDescriptionEn']
         .forEach(id => setValue(id, ''));
     setMultiSelectValues('f-ingredientIds', []);
@@ -462,6 +494,8 @@ function fillForm(topic) {
     setValue('f-nameTh', topic.nameTh);
     setValue('f-nameEn', topic.nameEn);
     setValue('f-slug', topic.slug);
+    setValue('f-featuredImageUrl', topic.featuredImageUrl);
+    setValue('f-ogImageUrl', topic.ogImageUrl);
     setValue('f-descriptionTh', topic.descriptionTh);
     setValue('f-descriptionEn', topic.descriptionEn);
     setValue('f-seoTitleTh', topic.seoTitleTh);
@@ -478,6 +512,8 @@ function collectPayload() {
     return {
         ...Object.fromEntries(SEO_FIELDS.map(f=>[f,f.startsWith('secondary')?getValue('f-'+f).split(',').map(s=>s.trim()).filter(Boolean):getValue('f-'+f)])),
         slug: getValue('f-slug'),
+        featuredImageUrl: getValue('f-featuredImageUrl'),
+        ogImageUrl: getValue('f-ogImageUrl'),
         nameTh: getValue('f-nameTh'),
         nameEn: getValue('f-nameEn'),
         descriptionTh: getValue('f-descriptionTh'),

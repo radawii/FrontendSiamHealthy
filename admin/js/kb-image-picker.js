@@ -48,8 +48,18 @@
             remove.classList.toggle('hidden', !url);
             choose.querySelector('span').textContent = url ? 'เปลี่ยนรูป' : 'เลือกรูปภาพ';
             if (!url) {
+                // data-auto-image = รูปที่หน้าเว็บใช้แทนอยู่ตอนนี้ (แสดงให้ดูเท่านั้น ไม่ถูกบันทึก)
+                const auto = host.dataset.autoImage || '';
+                status.title = auto;
+                status.textContent = auto ? 'รูปอัตโนมัติที่เว็บใช้อยู่ตอนนี้ (ยังไม่ได้ใส่รูปเอง)' : 'ยังไม่มีรูปภาพ';
                 thumb.innerHTML = '<i class="fas fa-image text-3xl"></i>';
-                status.textContent = 'ยังไม่มีรูปภาพ';
+                if (auto) {
+                    const preview = new Image();
+                    preview.alt = '';
+                    preview.className = 'w-full h-full object-contain';
+                    preview.onload = () => { if (!input.value.trim() && host.dataset.autoImage === auto) thumb.replaceChildren(preview); };
+                    preview.src = auto;
+                }
                 return;
             }
             const img = new Image();
