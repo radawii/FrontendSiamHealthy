@@ -81,13 +81,15 @@
             <h3>เลือกจากความสนใจ</h3>
             <ul>
                 <li><a href="#" class="category-btn active" data-category="all">ทั้งหมด</a></li>
-                <li><a href="#" class="category-btn" data-category="eyes-ears">สายตาและการได้ยิน</a></li>
+                <li><a href="#" class="category-btn" data-category="eyes-ears">ดวงตาและการมองเห็น</a></li>
                 <li><a href="#" class="category-btn" data-category="mens-health">สุขภาพผู้ชาย</a></li>
-                <li><a href="#" class="category-btn" data-category="skin-aging">ผิวพรรณและชะลอวัย</a></li>
-                <li><a href="#" class="category-btn" data-category="weight-metabolism">หุ่นและระบบเผาผลาญ</a></li>
+                <li><a href="#" class="category-btn" data-category="skin-aging">ผิวพรรณและความงาม</a></li>
+                <li><a href="#" class="category-btn" data-category="weight-metabolism">ลดน้ำหนักและการเผาผลาญ</a></li>
                 <li><a href="#" class="category-btn" data-category="gut-digestive">ลำไส้และการขับถ่าย</a></li>
-                <li><a href="#" class="category-btn" data-category="bone-immunity">กระดูก ข้อ และภูมิคุ้มกัน</a></li>
-                <li><a href="#" class="category-btn" data-category="blood-sugar">ระบบหัวใจและหลอดเลือด</a></li>
+                <li><a href="#" class="category-btn" data-category="bone-immunity">กระดูกและข้อต่อ</a></li>
+                <li><a href="#" class="category-btn" data-category="blood-sugar">หัวใจและหลอดเหลือด</a></li>
+                <li><a href="#" class="category-btn" data-category="immunity">ระบบภูมิคุ้มกัน</a></li>
+                <li><a href="#" class="category-btn" data-category="brain-nervous">สมองและระบบประสาท</a></li>
             </ul>
         </aside>
 
@@ -130,25 +132,27 @@
 
         // ตารางแมปหมวดหมู่ตามชื่อสินค้า
         const categoryMap = {
-            'andicellix': 'eyes-ears',
-            'astin': 'blood-sugar',
-            'backpro': 'mens-health',
-            'blackrhino': 'mens-health',
-            'carthisin': 'bone-immunity',
-            'elsie': 'skin-aging',
-            'extera': 'gut-digestive',
-            'genesis': 'eyes-ears',
-            'genesiscaps': 'eyes-ears',
-            'geralox': 'gut-digestive',
-            'helmina': 'gut-digestive',
-            'oclarizin': 'eyes-ears',
-            'onix': 'weight-metabolism',
-            'philola': 'eyes-ears',
-            'scomplex': 'skin-aging',
-            'tchrome': 'weight-metabolism',
-            'turbine': 'mens-health',
-            'cartirex': 'bone-immunity'
-        };
+        'andicellix': ['immunity','brain-nervous'],
+        'astin': ['blood-sugar','immunity'],
+        'backpro': ['mens-health'],
+        'blackrhino': ['mens-health'],
+        'carthisin': ['bone-immunity'],
+        'elsie': ['skin-aging','immunity'],
+        'extera': ['gut-digestive'],
+        'genesis': ['eyes-ears'],
+        'genesiscaps': ['brain-nervous'],
+        'geralox': ['gut-digestive'],
+        'helmina': ['gut-digestive'],
+        'oclarizin': ['eyes-ears'],
+        'onix': ['weight-metabolism'],
+        'philola': ['eyes-ears','immunity'],
+        'scomplex': ['skin-aging'],
+        'tchrome': ['weight-metabolism'],
+        'turbine': ['mens-health'],
+        'cartirex': ['bone-immunity','immunity']
+        // ตัวอย่างสินค้าที่มี 2 หมวดหมู่:
+        // 'exampleproduct': ['immunity', 'brain-nervous'],
+    };
 
         // ฟังก์ชันปรับ URL รูปภาพให้มาจาก DB เสมอ
         function fixImageUrl(url) {
@@ -248,7 +252,10 @@
                 // ใช้ ID เป็นลิงก์เป้าหมาย
                 const linkTarget = dbProduct.id || rawSlug; 
                 
-                const category = categoryMap[rawSlug] || 'all';
+                const mappedCat = categoryMap[rawSlug];
+                const catValue = Array.isArray(mappedCat)
+                    ? mappedCat.join(' ')
+                    : (mappedCat || 'all');
                 
                 // 🟢 ดึงรูปจาก DB 100% ถ้าไม่มีให้ใช้ Placeholder
                 let imgSrc = "https://via.placeholder.com/300?text=No+Image";
@@ -268,7 +275,7 @@
 
                 const card = document.createElement('div');
                 card.className = 'product-card animate-in';
-                card.setAttribute('data-category', category);
+                card.setAttribute('data-category', catValue);
                 
                 // 🟢 แก้ไขตรงนี้: ลบ ../ ออก เพื่อให้หาไฟล์เจอ
                 card.setAttribute('onclick', `window.location.href='product.html?id=${linkTarget}';`);
@@ -346,7 +353,7 @@
                     productsContainer.appendChild(card); 
 
                     const catAttr = card.getAttribute('data-category') || '';
-                    const cardCategories = catAttr.split(' ');
+                    const cardCategories = catAttr.split(/[\s,]+/).filter(Boolean);
 
                     card.classList.remove('animate-in', 'hidden');
                     card.style.animationDelay = '0s';

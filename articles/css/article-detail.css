@@ -306,7 +306,7 @@ body.article-detail-page {
 }
 
 .step-content h3 {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--text-main);
   margin-top: 0;
@@ -314,7 +314,7 @@ body.article-detail-page {
 }
 
 .step-content p {
-  font-size: 15px;
+  font-size: 16px;
   color: #4a5568;
   margin: 0;
 }
@@ -1772,5 +1772,273 @@ body.article-detail-page {
         display: block;
         width: 100%;
         box-sizing: border-box;
+    }
+}
+
+/* คอนเทนเนอร์หลัก */
+.menopause-compare-wrapper {
+    margin: 28px 0;
+    width: 100%;
+}
+
+.menopause-table-box {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+/* โครงสร้างตาราง Desktop */
+.menopause-diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.menopause-diff-table thead tr {
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.menopause-diff-table th {
+    padding: 16px 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.menopause-diff-table th i {
+    margin-right: 6px;
+}
+
+/* สีหัวตารางแยกตามคอลัมน์ */
+.menopause-diff-table th.m-col-topic {
+    width: 26%;
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+.menopause-diff-table th.m-col-female {
+    width: 37%;
+    background-color: #fff1f2;
+    color: #be123c;
+}
+
+.menopause-diff-table th.m-col-male {
+    width: 37%;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+/* เซลล์ข้อมูล */
+.menopause-diff-table td {
+    padding: 16px 18px;
+    vertical-align: top;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.menopause-diff-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.menopause-diff-table tbody tr:hover {
+    background-color: #fafbfc;
+}
+
+.m-cell-topic strong {
+    color: #0f172a;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.5;
+    display: block;
+}
+
+/* ป้ายข้อความฝั่งผู้หญิงและผู้ชาย */
+.m-pill-female,
+.m-pill-male {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.m-pill-female {
+    background-color: #fff5f6;
+    color: #881337;
+    border: 1px solid #fecdd3;
+}
+
+.m-pill-male {
+    background-color: #f4f8ff;
+    color: #1e3a8a;
+    border: 1px solid #bfdbfe;
+}
+
+/* ==========================================
+   📱 Mobile Responsive (หน้าจอเล็กกว่า 768px)
+   แปลงแถวตารางเป็นการ์ดเรียงลงมา อ่านง่ายไม่ต้องเลื่อนข้าง
+   ========================================== */
+@media (max-width: 768px) {
+    .menopause-table-box {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+    }
+
+    .menopause-diff-table,
+    .menopause-diff-table thead,
+    .menopause-diff-table tbody,
+    .menopause-diff-table tr,
+    .menopause-diff-table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .menopause-diff-table thead {
+        display: none;
+    }
+
+    .menopause-diff-table tbody tr {
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        margin-bottom: 16px;
+        padding: 14px 16px;
+    }
+
+    .menopause-diff-table td.m-cell-topic {
+        padding: 0 0 10px 0;
+        margin-bottom: 10px;
+        border-bottom: 1.5px dashed #e2e8f0;
+    }
+
+    .m-cell-topic strong {
+        font-size: 1.08rem;
+    }
+
+    .menopause-diff-table td.m-cell-female,
+    .menopause-diff-table td.m-cell-male {
+        padding: 6px 0;
+        border-bottom: none;
+    }
+
+    .menopause-diff-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .menopause-diff-table td.m-cell-female::before {
+        color: #be123c;
+    }
+
+    .menopause-diff-table td.m-cell-male::before {
+        color: #1d4ed8;
+    }
+}
+
+/* ตารางสารอาหารบน Desktop */
+.nutrient-table-wrap {
+    margin-top: 16px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.nutrient-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+}
+
+.nutrient-table thead tr {
+    background-color: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+    color: #0f172a;
+}
+
+.nutrient-table th {
+    padding: 12px 14px;
+    font-weight: 600;
+}
+
+.nutrient-table td {
+    padding: 12px 14px;
+    color: #475569;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+    line-height: 1.55;
+}
+
+.nutrient-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.nutrient-table td.nt-name {
+    color: #0f172a;
+}
+
+/* 📱 Mobile View (หน้าจอเล็กกว่า 640px): แปลงเป็น Card อ่านง่าย ไม่บีบคอลัมน์ */
+@media (max-width: 640px) {
+    .nutrient-table-wrap {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+    }
+
+    .nutrient-table,
+    .nutrient-table thead,
+    .nutrient-table tbody,
+    .nutrient-table tr,
+    .nutrient-table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .nutrient-table thead {
+        display: none;
+    }
+
+    .nutrient-table tbody tr {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .nutrient-table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .nutrient-table td {
+        padding: 6px 0;
+        border-bottom: none;
+        font-size: 14.5px;
+    }
+
+    /* ชื่อสารอาหารเป็นหัวข้อการ์ด */
+    .nutrient-table td.nt-name {
+        font-size: 16px;
+        padding: 0 0 8px 0;
+        margin-bottom: 6px;
+        border-bottom: 1px dashed #e2e8f0;
+        color: #0284c7;
+    }
+
+    /* แสดงหัวข้อกำกับในช่อง บทบาท และ แหล่งอาหาร */
+    .nutrient-table td:not(.nt-name)[data-label]::before {
+        content: attr(data-label) " : ";
+        font-weight: 600;
+        color: #1e293b;
     }
 }

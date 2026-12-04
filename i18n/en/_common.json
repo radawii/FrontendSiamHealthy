@@ -4,13 +4,15 @@
   "ผลิตภัณฑ์ทั้งหมด": "<a href=\"/shop?lang=th\">Products</a>",
   "บทความสุขภาพ": "<a href=\"/articles?lang=th\">Health Journal</a>",
   "ตะกร้าสินค้า": "<a href=\"/cart?lang=th\">Shopping bag</a>",
-  "สายตาและการได้ยิน": "<a href=\"/shop/?category=eyes-ears&amp;lang=th\">Eyes &amp; Hearing</a>",
+  "ดวงตาและการมองเห็น": "<a href=\"/shop/?category=eyes-ears&amp;lang=th\">Eye Health &amp; Vision</a>",
   "สุขภาพผู้ชาย": "<a href=\"/shop/?category=mens-health&amp;lang=th\">Men's Wellness</a>",
-  "ผิวพรรณและชะลอวัย": "<a href=\"/shop/?category=skin-aging&amp;lang=th\">Skin &amp; Anti-Aging</a>",
-  "หุ่นและระบบเผาพลาญ": "<a href=\"/shop/?category=weight-metabolism&amp;lang=th\">Weight &amp; Metabolism</a>",
+  "ผิวพรรณและความงาม": "<a href=\"/shop/?category=skin-aging&amp;lang=th\">Skin &amp; Beauty</a>",
+  "ลดน้ำหนักและการเผาผลาญ": "<a href=\"/shop/?category=weight-metabolism&amp;lang=th\">Weight &amp; Metabolism</a>",
   "ลำไส้และการขับถ่าย": "<a href=\"/shop/?category=gut-digestive&amp;lang=th\">Digestive Health</a>",
   "กระดูก ข้อ และภูมิคุ้มกัน": "<a href=\"/shop/?category=bone-immunity&amp;lang=th\">Bones, Joints &amp; Immunity</a>",
-  "ระบบหัวใจและหลอดเลือด": "<a href=\"/shop/?category=blood-sugar&amp;lang=th\">Heart &amp; Circulation</a>",
+  "หัวใจและหลอดเหลือด": "<a href=\"/shop/?category=blood-sugar&amp;lang=th\">Heart &amp; Circulation</a>",
+  "ระบบภูมิคุ้มกัน": "<a href=\"/shop/?category=immunity&amp;lang=th\">Immune Health</a>",
+  "สมองและระบบประสาท": "<a href=\"/shop/?category=brain-nervous&amp;lang=th\">Brain &amp; Nervous System</a>",
   "ช่องทางติดต่อและสั่งซื้อ": "Contact &amp; ordering channels",
   "เลือกช่องทางที่คุณสะดวก เพื่อรับคำปรึกษาหรือสั่งซื้อสินค้าได้ทันที": "Choose whichever channel suits you to get advice or place an order right away",
   "Customer Support 095-5303986 จ-ศ 09:00 - 18:00 น.": "<span class=\"cs-label\">Customer Support</span> <a href=\"tel:0955303986\" class=\"cs-number\">095-5303986</a> <span class=\"cs-time\">Mon-Fri 09:00 - 18:00</span>",
@@ -495,5 +497,7 @@
   "ฟื้นคืนสมรรถภาพและพละกำลัง": "Restores performance and strength",
   "เทอร์บิน ผลิตภัณฑ์เสริมอาหารเพื่อการดูแลสุขภาพเพศชาย ต่อมลูกหมาก และระบบทางเดินปัสสาวะในหนึ่งเดียว ส่วนผสมในผลิตภัณฑ์จะเข้าไปฟื้นฟูการทำงานของต่อมลูกหมาก ต้านการอักเสบภายในระบบทางเดินปัสสาวะ และกระตุ้นระบบไหลเวียนโลหิตทั่วร่างกาย ช่วยฟื้นคืนพละกำลัง สมรรถภาพ และความแข็งแรงให้กลับมามีพลังเต็มที่อีกครั้ง": "Turbine is a dietary supplement for men's health, the prostate and the urinary tract all in one. The ingredients in the product work to restore prostate function, counter inflammation in the urinary tract and stimulate blood circulation throughout the body, helping restore strength, performance and vigour so you are full of energy once again.",
   "6 พลังสารสกัดเข้มข้นใน Turbine เพื่อการฟื้นฟูสมรรถภาพเพศชายอย่างปลอดภัย": "6 powerful concentrated extracts in Turbine to safely restore men's performance",
-  "วิธีคลายความฝืดตึงของข้อต่อหลังตื่นนอน: เข้าใจบทบาทของน้ำหล่อเลี้ยงข้อต่อและการปลุกร่างกายยามเช้า": "How to Relieve Joint Stiffness After Waking Up: Understanding the Role of Synovial Fluid and Morning Warm-Ups"
+  "วิธีคลายความฝืดตึงของข้อต่อหลังตื่นนอน: เข้าใจบทบาทของน้ำหล่อเลี้ยงข้อต่อและการปลุกร่างกายยามเช้า": "How to Relieve Joint Stiffness After Waking Up: Understanding the Role of Synovial Fluid and Morning Warm-Ups",
+  "04 ธ.ค. 2026": "04 Dec 2026",
+  "วัยทองผู้ชายไม่ได้มีแค่เรื่องบนเตียง: ความเปลี่ยนแปลงทางร่างกายและจิตใจที่หลายคนมองข้าม": "Andropause Is More Than Just Bedroom Issues: Physical & Mental Changes Often Overlooked"
 }

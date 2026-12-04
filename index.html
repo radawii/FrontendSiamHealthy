@@ -377,48 +377,46 @@
                 <h2 class="section-title">บทความสุขภาพ</h2>
             </div>
 
-            <div class="articles">
+            <div class="articles" id="latest-articles-container">
+                <!-- Fallback: 3 บทความล่าสุด (เผื่อกรณีโหลดไม่สำเร็จ) -->
                 <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='articles/article1.html';">
+                    onclick="window.location.href='articles/andropause-symptoms-in-men.html';">
                     <div class="article-image">
-                        <img src="./articles/img/a1.png" alt="สัญญาณข้อเข่าเสื่อม" loading="lazy" decoding="async">
-                        <span class="article-tag">กระดูกและข้อ</span>
+                        <img src="./articles/img/a24.png" alt="วัยทองผู้ชาย" loading="lazy" decoding="async">
+                        <span class="article-tag">สุขภาพผู้ชาย</span>
                     </div>
                     <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
+                        <p class="article-date">04 ธ.ค. 2026</p>
                         <h3 class="article-title">
-                            ลุกก็โอย นั่งก็โอย เจ็บหัวเข่าแปล๊บๆ ทุกครั้งที่ก้าวลงบันได สัญญาณข้อเข่าเสื่อมที่คนวัย 40+
-                            ต้องฟื้นฟูอย่างไรก่อนจะสาย?
+                            วัยทองผู้ชายไม่ได้มีแค่เรื่องบนเตียง: ความเปลี่ยนแปลงทางร่างกายและจิตใจที่หลายคนมองข้าม
                         </h3>
                     </div>
                 </article>
 
                 <article class="article-card reveal-on-scroll" style="--card-index: 2;"
-                    onclick="window.location.href='articles/article2.html';">
+                    onclick="window.location.href='articles/morning-joint-stiffness-fluid.html';">
                     <div class="article-image">
-                        <img src="./articles/img/a2.png" alt="ดูแลสุขภาพดวงตา" loading="lazy" decoding="async">
-                        <span class="article-tag">สุขภาพสายตา</span>
+                        <img src="./articles/img/a22.png" alt="ข้อฝืดหลังตื่นนอน" loading="lazy" decoding="async">
+                        <span class="article-tag">กระดูกและข้อต่อ</span>
                     </div>
                     <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
+                        <p class="article-date">01 ธ.ค. 2026</p>
                         <h3 class="article-title">
-                            หน้าจอมือถือทำลายดวงตามากกว่าที่คิด: วิธีดูแลตาพร่ามัว-ตาแห้งเรื้อรัง
-                            ภัยเงียบจากแสงสีฟ้าที่คนยุคปัจจุบันมองข้ามไม่ได้
+                            วิธีคลายความฝืดตึงของข้อต่อหลังตื่นนอน: เข้าใจบทบาทของน้ำหล่อเลี้ยงข้อต่อและการปลุกร่างกายยามเช้า
                         </h3>
                     </div>
                 </article>
 
                 <article class="article-card reveal-on-scroll" style="--card-index: 3;"
-                    onclick="window.location.href='articles/article3.html';">
+                    onclick="window.location.href='articles/cataract-glaucoma-vitreous-degeneration-comparison.html';">
                     <div class="article-image">
-                        <img src="./articles/img/a3.png" alt="สัญญาณเตือนประสาทหูเสื่อม" loading="lazy" decoding="async">
-                        <span class="article-tag">ฟื้นฟูร่างกาย</span>
+                        <img src="./articles/img/a20.png" alt="ต้อหิน ต้อกระจก วุ้นในตาเสื่อม" loading="lazy" decoding="async">
+                        <span class="article-tag">ดวงตาและการมองเห็น</span>
                     </div>
                     <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
+                        <p class="article-date">27 พ.ย. 2026</p>
                         <h3 class="article-title">
-                            หูอื้อ ฟังไม่ชัด คุยไม่รู้เรื่อง... สัญญาณเตือนประสาทหูเสื่อมตามวัย
-                            ภัยเงียบที่บั่นทอนความสุขในครอบครัว
+                            ต้อกระจก ต้อหิน วุ้นในตาเสื่อม: วิธีแยกความแตกต่างและสังเกตอาการเบื้องต้น
                         </h3>
                     </div>
                 </article>
@@ -477,6 +475,79 @@
         } else {
             window.location.reload();
         }
+        }
+    });
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const container = document.getElementById('latest-articles-container');
+        if (!container) return;
+
+        try {
+            // ดึงข้อมูลจากหน้า articles/index.html
+            const res = await fetch('./articles/index.html');
+            if (!res.ok) return;
+
+            const htmlText = await res.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlText, 'text/html');
+
+            // เลือกการ์ดบทความ 3 อันแรกสุด
+            const latestCards = Array.from(doc.querySelectorAll('.articles .article-card')).slice(0, 3);
+            if (latestCards.length === 0) return;
+
+            container.innerHTML = '';
+
+            latestCards.forEach((card, index) => {
+                const clone = card.cloneNode(true);
+                
+                // 🟢 ลบ reveal-on-scroll ออกและบังคับแสดงผลทันที ไม่ให้ค้างที่ opacity: 0
+                clone.classList.remove('reveal-on-scroll');
+                clone.style.opacity = '1';
+                clone.style.transform = 'none';
+                clone.style.visibility = 'visible';
+                clone.style.setProperty('--card-index', index + 1);
+
+                // 1. ปรับ Path รูปภาพจาก ./img/... ให้เป็น ./articles/img/...
+                const img = clone.querySelector('img');
+                if (img) {
+                    const src = img.getAttribute('src');
+                    if (src && src.startsWith('./img/')) {
+                        img.setAttribute('src', src.replace('./img/', './articles/img/'));
+                    }
+                    img.setAttribute('loading', 'lazy');
+                    img.setAttribute('decoding', 'async');
+                }
+
+                // 2. ปรับลิงก์ onclick ให้ชี้เข้าโฟลเดอร์ articles/
+                const onclickAttr = clone.getAttribute('onclick');
+                if (onclickAttr) {
+                    const updatedOnclick = onclickAttr.replace(
+                        /window\.location\.href=['"]([^'"]+)['"]/,
+                        (match, url) => {
+                            if (!url.startsWith('http') && !url.startsWith('/') && !url.startsWith('articles/')) {
+                                return `window.location.href='articles/${url}'`;
+                            }
+                            return match;
+                        }
+                    );
+                    clone.setAttribute('onclick', updatedOnclick);
+                }
+
+                container.appendChild(clone);
+            });
+
+            // 3. สั่งแปลภาษาในการ์ดที่โหลดมาใหม่ให้ตรงกับระบบ SiamContentI18n ของเว็บ
+            if (document.documentElement.lang === 'en' && window.__cwI18n) {
+                await window.__cwI18n.helper;
+                const dicts = await window.__cwI18n.dicts;
+                if (window.SiamContentI18n && Array.isArray(dicts)) {
+                    const mergedDict = Object.assign({}, dicts[0], dicts[1]);
+                    window.SiamContentI18n.apply(container, mergedDict);
+                }
+            }
+        } catch (err) {
+            console.error('ไม่สามารถโหลดบทความล่าสุดได้:', err);
         }
     });
     </script>
