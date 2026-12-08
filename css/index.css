@@ -737,6 +737,12 @@ body {
   border-radius: 50px;
 }
 
+.article-container .section-title a,
+.article-container .article-tag a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .article-content {
   padding: 20px;
   display: flex;

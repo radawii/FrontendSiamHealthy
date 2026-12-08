@@ -9,7 +9,7 @@
  */
 (function () {
   "use strict";
-  var VERSION = "2026-12-08a";
+  var VERSION = "2026-12-08b";
   var doc = document.documentElement;
   // Knowledge-base pages are generated per language and need none of this.
   if (/^\/(th|en)\/(ingredients|wellness)(\/|$)/.test(location.pathname)) return;
@@ -25,7 +25,7 @@
       var cached = sessionStorage.getItem(key);
       if (cached) return Promise.resolve(JSON.parse(cached));
     } catch (e) {}
-    return fetch(url)
+    return fetch(url + "?v=" + VERSION)
       .then(function (r) { return r.ok ? r.json() : {}; })
       .catch(function () { return {}; })
       .then(function (json) {

@@ -51,11 +51,16 @@ test('login, password recovery and checkout static labels have English coverage'
 });
 
 test('all homepage Thai text nodes have localized English copy', () => {
+  const dictionary = {
+    ...require('../i18n/en/_common.json'),
+    ...require('../i18n/en/index.json'),
+  };
   const html = fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8')
     .replace(/<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>/gi, '');
   for (const match of html.matchAll(/>([^<>]+)</g)) {
     if (/[ก-๙]/.test(match[1]) && !/^\s*฿/.test(match[1])) {
-      assert.ok(!/[ก-๙]/.test(translate(match[1], 'en')), match[1].trim());
+      const key = match[1].replace(/\s+/g, ' ').trim();
+      assert.ok(!/[ก-๙]/.test(dictionary[key] ?? translate(key, 'en')), key);
     }
   }
 });
