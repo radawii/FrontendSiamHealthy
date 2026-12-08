@@ -624,7 +624,6 @@ body {
 
 .sup-articles {
   background-color: #ffffff;
-  padding: 60px 20px;
   margin: 60px 0;
   border-top: 1px solid #f0f4f1;
   border-bottom: 1px solid #f0f4f1;
@@ -926,6 +925,253 @@ body {
     font-size: 0.75rem;
     line-height: 1.3;
   }
+}
+.why-accordion-section {
+    padding: 80px 24px;
+    background: #ffffff;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* ส่วนหัวข้อซ้าย-ขวาแบบในวิดีโอ */
+.why-acc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.why-acc-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #15803d;
+    background: #dcfce7;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.why-acc-title-group h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.why-acc-title-group h2 span {
+    color: #15803d;
+}
+
+.why-acc-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 8px 8px 8px 18px;
+    border-radius: 50px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.why-acc-more-btn .circle-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.why-acc-more-btn:hover {
+    border-color: #15803d;
+    color: #15803d;
+}
+
+.why-acc-more-btn:hover .circle-arrow {
+    background: #15803d;
+    color: #ffffff;
+    transform: rotate(45deg);
+}
+
+/* แถวการ์ดแนวนอน */
+.acc-row {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 18px;
+    height: 290px; /* ความสูงคงที่เพื่อให้ยืด-หดสมูท */
+}
+
+/* ตัวการ์ด */
+.acc-card {
+    flex: 1;
+    background: linear-gradient(145deg, #f3faf6 0%, #e4f3ea 100%);
+    border: 1px solid #d1fae5;
+    border-radius: 22px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: flex 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+                background 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+/* เมื่อเอาเมาส์ชี้ การ์ดจะขยายกว้างออก */
+.acc-card:hover {
+    flex: 2.35;
+    background: linear-gradient(135deg, #e8f7ee 0%, #d1f0dd 100%);
+    border-color: #4ade80;
+    box-shadow: 0 18px 36px rgba(21, 128, 61, 0.12);
+}
+
+/* ฝั่งซ้ายของการ์ด (ไอคอน + หัวข้อ + คำอธิบาย) */
+.acc-card-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 210px;
+    max-width: 280px;
+    z-index: 2;
+}
+
+.acc-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #15803d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.08);
+    transition: 0.3s ease;
+}
+
+.acc-card:hover .acc-icon {
+    background: #15803d;
+    color: #ffffff;
+}
+
+.acc-top h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 10px 0;
+    line-height: 1.35;
+}
+
+/* คำอธิบาย: ซ่อนไว้ตอนปกติ และค่อยๆ โผล่เมื่อ Hover */
+.acc-desc {
+    font-size: 1rem;
+    color: #334155;
+    line-height: 1.55;
+    margin: 0;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease 0.1s, transform 0.35s ease 0.1s, max-height 0.4s ease;
+}
+
+.acc-card:hover .acc-desc {
+    opacity: 1;
+    max-height: 120px;
+    transform: translateY(0);
+}
+
+/* แถบด้านล่างของการ์ด */
+.acc-bottom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.acc-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #15803d;
+}
+
+.acc-btn-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #15803d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.acc-card:hover .acc-btn-arrow {
+    background: #15803d;
+    color: #ffffff;
+    transform: rotate(-45deg);
+}
+
+/* ฝั่งขวาของการ์ด (รูปภาพ): ซ่อนไว้ตอนปกติ และสไลด์เปิดเมื่อ Hover */
+.acc-card-right {
+    width: 0;
+    opacity: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
+}
+
+.acc-card:hover .acc-card-right {
+    width: 210px;
+    opacity: 1;
+}
+
+.acc-card-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* รองรับหน้าจอมือถือ / แท็บเล็ต */
+@media (max-width: 960px) {
+    .acc-row {
+        flex-direction: column;
+        height: auto;
+    }
+    .acc-card {
+        flex: none !important;
+        flex-direction: column;
+    }
+    .acc-card-left {
+        max-width: 100%;
+    }
+    .acc-desc {
+        opacity: 1;
+        max-height: none;
+        transform: none;
+    }
+    .acc-card-right {
+        width: 100% !important;
+        height: 180px;
+        opacity: 1;
+        margin-top: 12px;
+    }
 }
 
 /* Keep translated text within the original card layout. */
