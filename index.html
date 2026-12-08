@@ -2,7 +2,7 @@
 <html lang="th">
 
 <head>
-    <script src="/js/i18n-boot.js?v=2026-12-08b"></script>
+    <script src="/js/i18n-boot.js?v=2026-12-08c"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0MNXV0DG3R"></script>
     <script>
@@ -457,6 +457,30 @@
             <div class="articles" id="latest-articles-container">
                 <!-- Fallback: 3 บทความล่าสุด (เผื่อกรณีโหลดไม่สำเร็จ) -->
                 <article class="article-card reveal-on-scroll" style="--card-index: 1;"
+                    onclick="window.location.href='articles/daily-hearing-health-checklist.html';">
+                    <div class="article-image">
+                        <img src="./articles/img/a27.png" alt="การได้ยินลดลง" loading="lazy" decoding="async">
+                        <span class="article-tag">หูและการได้ยิน</span>
+                    </div>
+                    <div class="article-content">
+                        <p class="article-date">08 ธ.ค. 2026</p>
+                        <h3 class="article-title">เปิดทีวีเสียงดังขึ้นหรือถามซ้ำบ่อยโดยไม่รู้ตัว: เช็กสุขภาพการได้ยินของคุณและคนในบ้านผ่าน 7 สถานการณ์ประจำวัน</h3>
+                    </div>
+                </article>
+
+                <article class="article-card reveal-on-scroll" style="--card-index: 2;"
+                    onclick="window.location.href='articles/bowel-movement-after-eating.html';">
+                    <div class="article-image">
+                        <img src="./articles/img/a25.png" alt="อาการลำไส้แปรปรวน" loading="lazy" decoding="async">
+                        <span class="article-tag">ลำไส้และการขับถ่าย</span>
+                    </div>
+                    <div class="article-content">
+                        <p class="article-date">08 ธ.ค. 2026</p>
+                        <h3 class="article-title">กินปุ๊บ ปวดท้องอยากถ่ายปั๊บ! ปฏิกิริยาปกติของลำไส้หรือสัญญาณลำไส้แปรปรวน</h3>
+                    </div>
+                </article>
+
+                <article class="article-card reveal-on-scroll" style="--card-index: 3;"
                     onclick="window.location.href='articles/andropause-symptoms-in-men.html';">
                     <div class="article-image">
                         <img src="./articles/img/a24.png" alt="วัยทองผู้ชาย" loading="lazy" decoding="async">
@@ -464,39 +488,7 @@
                     </div>
                     <div class="article-content">
                         <p class="article-date">04 ธ.ค. 2026</p>
-                        <h3 class="article-title">
-                            วัยทองผู้ชายไม่ได้มีแค่เรื่องบนเตียง: ความเปลี่ยนแปลงทางร่างกายและจิตใจที่หลายคนมองข้าม
-                        </h3>
-                    </div>
-                </article>
-
-                <article class="article-card reveal-on-scroll" style="--card-index: 2;"
-                    onclick="window.location.href='articles/morning-joint-stiffness-fluid.html';">
-                    <div class="article-image">
-                        <img src="./articles/img/a22.png" alt="ข้อฝืดหลังตื่นนอน" loading="lazy" decoding="async">
-                        <span class="article-tag">กระดูกและข้อต่อ</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 ธ.ค. 2026</p>
-                        <h3 class="article-title">
-                            วิธีคลายความฝืดตึงของข้อต่อหลังตื่นนอน:
-                            เข้าใจบทบาทของน้ำหล่อเลี้ยงข้อต่อและการปลุกร่างกายยามเช้า
-                        </h3>
-                    </div>
-                </article>
-
-                <article class="article-card reveal-on-scroll" style="--card-index: 3;"
-                    onclick="window.location.href='articles/cataract-glaucoma-vitreous-degeneration-comparison.html';">
-                    <div class="article-image">
-                        <img src="./articles/img/a20.png" alt="ต้อหิน ต้อกระจก วุ้นในตาเสื่อม" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">ดวงตาและการมองเห็น</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">27 พ.ย. 2026</p>
-                        <h3 class="article-title">
-                            ต้อกระจก ต้อหิน วุ้นในตาเสื่อม: วิธีแยกความแตกต่างและสังเกตอาการเบื้องต้น
-                        </h3>
+                        <h3 class="article-title">วัยทองผู้ชายไม่ได้มีแค่เรื่องบนเตียง: ความเปลี่ยนแปลงทางร่างกายและจิตใจที่หลายคนมองข้าม</h3>
                     </div>
                 </article>
             </div>
@@ -564,7 +556,7 @@
 
             try {
                 // ดึงข้อมูลจากหน้า articles/index.html
-                const res = await fetch('./articles/index.html');
+                const res = await fetch('./articles/index.html', { cache: 'no-cache' });
                 if (!res.ok) return;
 
                 const htmlText = await res.text();

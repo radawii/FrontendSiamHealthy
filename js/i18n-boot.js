@@ -9,7 +9,7 @@
  */
 (function () {
   "use strict";
-  var VERSION = "2026-12-08b";
+  var VERSION = "2026-12-08c";
   var doc = document.documentElement;
   // Knowledge-base pages are generated per language and need none of this.
   if (/^\/(th|en)\/(ingredients|wellness)(\/|$)/.test(location.pathname)) return;
