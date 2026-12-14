@@ -1,4 +1,4 @@
-name: Frontend CI/CD
+name: Frontend CI
 
 on:
   push:
@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -29,64 +31,3 @@ jobs:
 
       - name: Run automated tests
         run: node --test tests/*.test.cjs
-
-  deploy-preview:
-    name: Frontend Deployment Preview
-    needs: test
-
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
-
-    runs-on: [self-hosted, Linux, X64]
-    timeout-minutes: 10
-
-    concurrency:
-      group: chiwitchiwa-frontend
-      cancel-in-progress: false
-
-    steps:
-      - name: Verify runner
-        run: |
-          test "$(hostname -s)" = "chiwitchiwa"
-          test "$(whoami)" = "github-runner"
-
-      - name: Checkout tested commit
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-
-      - name: Verify commit
-        run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          echo "Commit: $GITHUB_SHA"
-
-      - name: Deployment preview
-        run: |
-          rsync -rcnvi \
-            --include='/articles/***' \
-            --include='/css/***' \
-            --include='/js/***' \
-            --exclude='/img/ingredients/***' \
-            --include='/img/***' \
-            --include='/i18n/' \
-            --include='/i18n/en/***' \
-            --include='/i18n/source/***' \
-            --include='/shop/' \
-            --include='/shop/index.html' \
-            --include='/index.html' \
-            --exclude='*' \
-            ./ /var/www/siam-healthy-draft/
-
-      - name: Website health check
-        run: |
-          for PAGE in / /articles/
-          do
-            STATUS=$(curl -sS --max-time 15 \
-              -o /dev/null \
-              -w '%{http_code}' \
-              -H 'Host: chiwitchiwa.com' \
-              "http://127.0.0.1$PAGE")
-
-            echo "HTTP $STATUS $PAGE"
-            test "$STATUS" = "200"
-          done
