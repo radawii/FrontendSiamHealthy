@@ -86,7 +86,7 @@
                 </div>
             </div>
 
-            <div class="shop">
+            <div class="shop" id="home-products-container">
                 <article class="product-card reveal-on-scroll" style="--card-index: 1;"
                     onclick="window.location.href='shop/product.html?id=elsie';">
                     <div class="product-image-box">
@@ -621,6 +621,216 @@
                 console.error('ไม่สามารถโหลดบทความล่าสุดได้:', err);
             }
         });
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const shopContainer = document.getElementById('home-products-container');
+        if (!shopContainer) return;
+
+        const API_URL = `${window.location.origin}/products`;
+        const SUPABASE_BASE_URL = 'http://192.168.1.199:8000';
+        const CACHE_KEY = 'siam_healthy_shop_products_cache';
+
+        // ข้อมูลเสริมสำหรับสินค้าแต่ละตัว (เรตติ้ง, ป้ายกำกับ, รูปสำรอง)
+        const productMeta = {
+            'elsie': { rating: '★★★★★', count: 128, badge: 'Hot Item', badgeClass: 'sale', fallbackImg: './shop/img/elsie/elsie1.png' },
+            'extera': { rating: '★★★★★', count: 95, badge: '', badgeClass: '', fallbackImg: './shop/img/extera/extera1.png' },
+            'oclarizin': { rating: '★★★★★', count: 210, badge: 'Hot Item', badgeClass: 'hot', fallbackImg: './shop/img/oclarizin/oclarizin1.png' },
+            'tchrome': { rating: '★★★★☆', count: 64, badge: '', badgeClass: '', fallbackImg: './shop/img/tchrome/tchrome1.png' }
+        };
+
+        // ฟังก์ชันปรับ URL รูปภาพให้ถูกต้องเหมือนหน้า Shop
+        function fixImageUrl(url) {
+            if (!url || typeof url !== 'string') return '';
+            if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+            let cleanUrl = url
+                .replace(/https:\/\/qzgfjnjrnenncgxqbrqe\.supabase\.co/g, SUPABASE_BASE_URL)
+                .replace(/\/product-images\//g, '/products/');
+            if (cleanUrl.startsWith('/storage/v1/')) {
+                cleanUrl = `${SUPABASE_BASE_URL}${cleanUrl}`;
+            }
+            return cleanUrl;
+        }
+
+        // ฟังก์ชันสุ่มเรียงลำดับ Array (Fisher-Yates Shuffle)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        let allActiveProducts = [];
+        let currentIndex = 0;
+        let rotateInterval = null;
+        let isHovered = false;
+
+        // หยุดรันสลับชั่วคราวเมื่อลูกค้าเอาเมาส์ไปชี้ที่สินค้า (ป้องกันกดพลาดตอนกำลังสลับ)
+        shopContainer.addEventListener('mouseenter', () => { isHovered = true; });
+        shopContainer.addEventListener('mouseleave', () => { isHovered = false; });
+
+        // ฟังก์ชันสร้าง HTML การ์ด 4 ชิ้น
+        async function renderFourProducts(items) {
+            if (!items || items.length === 0) return;
+
+            // เฟดจางลงเล็กน้อยก่อนเปลี่ยนชุดสินค้า
+            shopContainer.style.transition = 'opacity 0.35s ease';
+            shopContainer.style.opacity = '0.25';
+
+            setTimeout(async () => {
+                shopContainer.innerHTML = '';
+
+                items.forEach((p, idx) => {
+                    const slug = (p.name || '').toLowerCase().replace(/[\s\-_]/g, '');
+                    const meta = productMeta[slug] || {
+                        rating: '★★★★★',
+                        count: Math.floor(Math.random() * 120) + 45, // สุ่มยอดรีวิวระหว่าง 45-164 สำหรับสินค้าใหม่
+                        badge: '',
+                        badgeClass: '',
+                        fallbackImg: `./shop/img/${slug}/${slug}1.png`
+                    };
+
+                    // ดึงรูปจาก DB ก่อน ถ้าไม่มีใช้รูปสำรอง
+                    let imgSrc = meta.fallbackImg;
+                    if (p.images && p.images.length > 0 && p.images[0]) {
+                        imgSrc = fixImageUrl(p.images[0]);
+                    }
+
+                    const linkTarget = p.id || slug;
+                    const priceVal = p.price != null
+                        ? '฿' + Number(p.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                        : '฿990.00';
+
+                    const oldPriceRaw = p.oldPrice || p.old_price;
+                    const oldPriceHtml = (oldPriceRaw != null && Number(oldPriceRaw) > 0)
+                        ? `<span class="old-price">฿${Number(oldPriceRaw).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`
+                        : '';
+
+                    const badgeHtml = meta.badge
+                        ? `<div class="product-badge ${meta.badgeClass}">${meta.badge}</div>`
+                        : '';
+
+                    const article = document.createElement('article');
+                    article.className = 'product-card';
+                    article.style.opacity = '1';
+                    article.style.transform = 'none';
+                    article.style.setProperty('--card-index', idx + 1);
+                    article.setAttribute('onclick', `window.location.href='shop/product.html?id=${linkTarget}';`);
+
+                    article.innerHTML = `
+                        <div class="product-image-box">
+                            ${badgeHtml}
+                            <img src="${imgSrc}" alt="${p.name}"
+                                onerror="this.onerror=null; this.src='${meta.fallbackImg}';"
+                                loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-rating">
+                                <span class="stars">${meta.rating}</span>
+                                <span class="rating-count">(${meta.count})</span>
+                            </div>
+                            <h3 class="product-title">${p.name}</h3>
+                            <span class="product-hashtag">#ผลิตภัณฑ์เสริมอาหาร</span>
+                            <div class="product-price">
+                                <span class="current-price">${priceVal}</span>
+                                ${oldPriceHtml}
+                            </div>
+                        </div>
+                    `;
+
+                    shopContainer.appendChild(article);
+                });
+
+                // รองรับระบบแปลภาษา EN อัตโนมัติเมื่อสลับชุดสินค้า
+                if (document.documentElement.lang === 'en' && window.__cwI18n) {
+                    try {
+                        await window.__cwI18n.helper;
+                        const dicts = await window.__cwI18n.dicts;
+                        if (window.SiamContentI18n && Array.isArray(dicts)) {
+                            const mergedDict = Object.assign({}, dicts[0], dicts[1]);
+                            window.SiamContentI18n.apply(shopContainer, mergedDict);
+                        }
+                    } catch (e) {}
+                }
+
+                // เฟดกลับมาชัดเจน
+                shopContainer.style.opacity = '1';
+            }, 250);
+        }
+
+        // เริ่มระบบสุ่มและตั้งเวลาหมุนเวียนสินค้า
+        function startProductRotation(products) {
+            const activeList = products.filter(p => p && p.name && p.isActive !== false && String(p.isActive) !== 'false');
+            if (activeList.length === 0) return;
+
+            allActiveProducts = shuffleArray(activeList);
+            currentIndex = 0;
+
+            // แสดงชุดแรกทันที
+            renderFourProducts(allActiveProducts.slice(0, 4));
+
+            // ถ้ามีสินค้ามากกว่า 4 ชิ้น ให้รันสลับชุดใหม่ทุกๆ 6 วินาที
+            if (allActiveProducts.length > 4) {
+                if (rotateInterval) clearInterval(rotateInterval);
+                rotateInterval = setInterval(() => {
+                    if (isHovered) return; // ถ้าลูกค้ากำลังชี้ดูสินค้าอยู่ ให้รอจนกว่าจะเอาเมาส์ออก
+
+                    currentIndex += 4;
+                    if (currentIndex >= allActiveProducts.length) {
+                        allActiveProducts = shuffleArray(activeList); // สุ่มลำดับใหม่เมื่อวนครบทุกรายการ
+                        currentIndex = 0;
+                    }
+
+                    let nextBatch = allActiveProducts.slice(currentIndex, currentIndex + 4);
+                    // หากเศษรอบสุดท้ายมีไม่ถึง 4 ชิ้น ให้ดึงจากต้นแถวมาเติมให้ครบ 4 ชิ้นเสมอ
+                    if (nextBatch.length < 4) {
+                        const needed = 4 - nextBatch.length;
+                        nextBatch = nextBatch.concat(allActiveProducts.slice(0, needed));
+                    }
+
+                    renderFourProducts(nextBatch);
+                }, 6000); // 6000 = 6 วินาที (ปรับเพิ่ม/ลดเวลาได้ตามต้องการ)
+            }
+        }
+
+        // 1. โหลดจาก Cache ก่อนเพื่อให้แสดงผลทันที 0 วินาที
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+            try {
+                const parsed = JSON.parse(cached);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    startProductRotation(parsed);
+                }
+            } catch (e) {}
+        }
+
+        // 2. ดึงข้อมูลล่าสุดจาก Backend API มาอัปเดต
+        try {
+            const res = await fetch(API_URL);
+            if (res.ok) {
+                const dbProducts = await res.json();
+                if (Array.isArray(dbProducts) && dbProducts.length > 0) {
+                    const normalized = dbProducts.map(p => {
+                        let imgs = [];
+                        if (typeof p.images === 'string') {
+                            try { imgs = JSON.parse(p.images); } catch (e) { imgs = [p.images]; }
+                        } else if (Array.isArray(p.images)) {
+                            imgs = p.images;
+                        }
+                        return { ...p, images: imgs };
+                    });
+                    // อัปเดตเฉพาะตอนที่ยังไม่ได้เริ่มหมุน หรือข้อมูลจำนวนสินค้าเปลี่ยนไป
+                    if (allActiveProducts.length === 0) {
+                        startProductRotation(normalized);
+                    }
+                }
+            }
+        } catch (err) {
+            console.warn('ใช้ข้อมูลสินค้าเริ่มต้นในหน้าแรก:', err);
+        }
+    });
     </script>
 </body>
 

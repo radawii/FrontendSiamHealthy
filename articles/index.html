@@ -2,14 +2,13 @@
 <html lang="th">
 
 <head>
-    <script src="/js/i18n-boot.js?v=2026-12-08b"></script>
+    <script src="/js/i18n-boot.js?v=2026-12-15b"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0MNXV0DG3R"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-
         gtag('config', 'G-0MNXV0DG3R');
     </script>
     <meta charset="UTF-8">
@@ -23,11 +22,13 @@
     <link rel="icon" type="image/png" href="/img/icon.png" />
 
     <link rel="stylesheet" href="../css/header.css">
-    <link rel="stylesheet" href="./css/article.css?v=2026-12-08b">
+    <link rel="stylesheet" href="./css/article.css?v=2026-12-15b">
     <link rel="stylesheet" href="../css/contact.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- เพิ่ม Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Header Web Component -->
     <script src="../js/header.js" defer></script>
@@ -36,389 +37,987 @@
 </head>
 
 <body>
-    <!-- Header Web Component -->
     <my-header></my-header>
 
     <main class="article-page-main">
-        <!-- Header Section -->
-        <section class="section-header reveal-on-scroll">
-            <span class="section-tag">Health Knowledge</span>
-            <h1 class="section-title">บทความสุขภาพ</h1>
-        </section>
-
-        <!-- Articles Grid Container -->
         <div class="article-container">
-            <div class="articles">
-                <!-- Article 22 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='daily-hearing-health-checklist.html';">
-                    <div class="article-image">
-                        <img src="./img/a27.png" alt="การได้ยินลดลง"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
-                        <span class="article-tag">หูและการได้ยิน</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">08 ธ.ค. 2026</p>
-                        <h3 class="article-title">เปิดทีวีเสียงดังขึ้นหรือถามซ้ำบ่อยโดยไม่รู้ตัว: เช็กสุขภาพการได้ยินของคุณและคนในบ้านผ่าน 7 สถานการณ์ประจำวัน</h3>
-                    </div>
-                </article>
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb-nav reveal-on-scroll" aria-label="Breadcrumb">
+                <a href="/index.html">หน้าแรก</a>
+                <span>&gt;</span>
+                <span class="current">บทความ</span>
+            </nav>
 
-                <!-- Article 21 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='bowel-movement-after-eating.html';">
-                    <div class="article-image">
-                        <img src="./img/a25.png" alt="อาการลำไส้แปรปรวน"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
-                        <span class="article-tag">ลำไส้และการขับถ่าย</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">08 ธ.ค. 2026</p>
-                        <h3 class="article-title">กินปุ๊บ ปวดท้องอยากถ่ายปั๊บ! ปฏิกิริยาปกติของลำไส้หรือสัญญาณลำไส้แปรปรวน</h3>
-                    </div>
-                </article>
+            <!-- Top Header + Search Bar -->
+            <section class="hub-top-header reveal-on-scroll">
+                <div class="hub-title-group">
+                    <span class="section-tag">HEALTH KNOWLEDGE</span>
+                    <h1 class="section-title">บทความสุขภาพ</h1>
+                </div>
+                <div class="hub-search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="articleSearchInput" placeholder="ค้นหาบทความหรือหัวข้อสุขภาพ..." autocomplete="off">
+                    <button type="button" id="clearSearchBtn" class="clear-search-btn" title="ล้างคำค้นหา" style="display: none;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </section>
 
-                <!-- Article 20 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='andropause-symptoms-in-men.html';">
-                    <div class="article-image">
-                        <img src="./img/a24.png" alt="วัยทองผู้ชาย"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
-                        <span class="article-tag">สุขภาพผู้ชาย</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">04 ธ.ค. 2026</p>
-                        <h3 class="article-title">วัยทองผู้ชายไม่ได้มีแค่เรื่องบนเตียง: ความเปลี่ยนแปลงทางร่างกายและจิตใจที่หลายคนมองข้าม</h3>
-                    </div>
-                </article>
+            <!-- สำรวจตามหมวดหมู่ -->
+            <section class="explore-categories-section reveal-on-scroll" id="exploreCategorySection">
+                <h2 class="sub-section-heading">สำรวจตามหมวดหมู่</h2>
+                <div class="explore-cards-grid">
+                    <button type="button" class="explore-cat-card tone-slate active" data-select-cat="all">
+                        <div class="explore-icon"><i class="fa-solid fa-border-all"></i></div>
+                        <h3>ทั้งหมด</h3>
+                        <p class="cat-article-count" data-cat-count="all">23 บทความ</p>
+                    </button>
+                    <button type="button" class="explore-cat-card tone-pink" data-select-cat="ลำไส้และการขับถ่าย">
+                        <div class="explore-icon"><i class="fa-solid fa-bacterium"></i></div>
+                        <h3>ลำไส้และการขับถ่าย</h3>
+                        <p class="cat-article-count" data-cat-count="ลำไส้และการขับถ่าย">0 บทความ</p>
+                    </button>
+                    <button type="button" class="explore-cat-card tone-blue" data-select-cat="กระดูกและข้อต่อ">
+                        <div class="explore-icon"><i class="fa-solid fa-bone"></i></div>
+                        <h3>กระดูกและข้อต่อ</h3>
+                        <p class="cat-article-count" data-cat-count="กระดูกและข้อต่อ">0 บทความ</p>
+                    </button>
+                    <button type="button" class="explore-cat-card tone-amber" data-select-cat="หูและการได้ยิน">
+                        <div class="explore-icon"><i class="fa-solid fa-ear-listen"></i></div>
+                        <h3>หูและการได้ยิน</h3>
+                        <p class="cat-article-count" data-cat-count="หูและการได้ยิน">0 บทความ</p>
+                    </button>
+                    <button type="button" class="explore-cat-card tone-green" data-select-cat="สุขภาพผู้ชาย">
+                        <div class="explore-icon"><i class="fa-solid fa-mars"></i></div>
+                        <h3>สุขภาพผู้ชาย</h3>
+                        <p class="cat-article-count" data-cat-count="สุขภาพผู้ชาย">0 บทความ</p>
+                    </button>
+                    <button type="button" class="explore-cat-card tone-orange" data-select-cat="ลดน้ำหนัก">
+                        <div class="explore-icon"><i class="fa-solid fa-weight-scale"></i></div>
+                        <h3>ลดน้ำหนัก</h3>
+                        <p class="cat-article-count" data-cat-count="ลดน้ำหนัก">0 บทความ</p>
+                    </button>
+                    <button type="button" class="explore-cat-card tone-purple" data-select-cat="ดวงตาและการมองเห็น">
+                        <div class="explore-icon"><i class="fa-solid fa-eye"></i></div>
+                        <h3>ดวงตาและการมองเห็น</h3>
+                        <p class="cat-article-count" data-cat-count="ดวงตาและการมองเห็น">0 บทความ</p>
+                    </button>
+                    <button type="button" class="explore-cat-card tone-red" data-select-cat="หัวใจและหลอดเลือด">
+                        <div class="explore-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h3>หัวใจและหลอดเลือด</h3>
+                        <p class="cat-article-count" data-cat-count="หัวใจและหลอดเลือด">0 บทความ</p>
+                    </button>
+                    <button type="button" class="explore-cat-card tone-teal" data-select-cat="เบาหวาน">
+                        <div class="explore-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <h3>เบาหวาน</h3>
+                        <p class="cat-article-count" data-cat-count="เบาหวาน">0 บทความ</p>
+                    </button>
+                    <button type="button" class="explore-cat-card tone-indigo" data-select-cat="สมองและระบบประสาท">
+                        <div class="explore-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3>สมองและระบบประสาท</h3>
+                        <p class="cat-article-count" data-cat-count="สมองและระบบประสาท">0 บทความ</p>
+                    </button>
+                    <button type="button" class="explore-cat-card tone-rose" data-select-cat="ผิวพรรณและความงาม">
+                        <div class="explore-icon"><i class="fa-solid fa-spa"></i></div>
+                        <h3>ผิวพรรณและความงาม</h3>
+                        <p class="cat-article-count" data-cat-count="ผิวพรรณและความงาม">0 บทความ</p>
+                    </button>
+                </div>
+            </section>
 
-                <!-- Article 19 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='morning-joint-stiffness-fluid.html';">
-                    <div class="article-image">
-                        <img src="./img/a22.png" alt="ข้อฝืดหลังตื่นนอน"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
-                        <span class="article-tag">กระดูกและข้อต่อ</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 ธ.ค. 2026</p>
-                        <h3 class="article-title">วิธีคลายความฝืดตึงของข้อต่อหลังตื่นนอน: เข้าใจบทบาทของน้ำหล่อเลี้ยงข้อต่อและการปลุกร่างกายยามเช้า</h3>
-                    </div>
-                </article>
+            <!-- บทความแนะนำ & ยอดนิยม (Featured + Trending) -->
+            <section class="featured-trending-section reveal-on-scroll" id="featuredSection">
+                <h2 class="sub-section-heading">บทความแนะนำ &amp; ยอดนิยม</h2>
+                <div class="featured-grid">
+                    <!-- ซ้าย: Editor's Pick (บทความล่าสุดอันดับที่ 1) -->
+                    <article class="editor-pick-card" id="editorPickCard" onclick="window.location.href='diabetes-eating-out-guide.html';">
+                        <div class="editor-pick-image">
+                            <img id="editorPickImg" src="./img/a28.png" alt="คนเป็นเบาหวานกินอะไรได้บ้าง"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
+                            <span class="article-tag" id="editorPickTag">เบาหวาน</span>
+                        </div>
+                        <div class="editor-pick-body">
+                            <span class="pick-label">บทความแนะนำประจำสัปดาห์ (Editor's Pick)</span>
+                            <h3 class="editor-pick-title" id="editorPickTitle">หมูกระทะ บุฟเฟต์ ของหวาน: เทคนิคเลือกกินตามลำดับและจัดมื้ออาหารสำหรับคนเป็นเบาหวาน</h3>
+                            <p class="editor-pick-excerpt" id="editorPickExcerpt">เจาะลึกสาระสุขภาพน่ารู้ สัญญาณเตือนที่ไม่ควรมองข้าม และแนวทางการดูแลตัวเองอย่างถูกวิธีจากทีมผู้เชี่ยวชาญ Siam-Healthy...</p>
+                            <div class="editor-pick-footer">
+                                <span class="article-date" id="editorPickDate">15 ธ.ค. 2026</span>
+                                <div class="pick-actions">
+                                    <span class="btn-read-more">อ่านต่อ <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                <!-- Article 18 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='cataract-glaucoma-vitreous-degeneration-comparison.html';">
-                    <div class="article-image">
-                        <img src="./img/a20.png" alt="ต้อหิน ต้อกระจก วุ้นในตาเสื่อม"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
-                        <span class="article-tag">ดวงตาและการมองเห็น</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">27 พ.ย. 2026</p>
-                        <h3 class="article-title">ต้อกระจก ต้อหิน วุ้นในตาเสื่อม:
-                            วิธีแยกความแตกต่างและสังเกตอาการเบื้องต้น</h3>
-                    </div>
-                </article>
+                    <!-- ขวา: Trending Articles (บทความล่าสุดอันดับที่ 2, 3, 4) -->
+                    <aside class="trending-box">
+                        <h3 class="trending-box-title">บทความยอดนิยมประจำสัปดาห์ (Trending Articles)</h3>
+                        <div class="trending-list" id="trendingArticlesList">
+                            <!-- JavaScript จะดึงบทความอันดับ 2–4 จากด้านล่างมาเรียงให้อัตโนมัติ -->
+                        </div>
+                    </aside>
+                </div>
+            </section>
 
-                <!-- Article 17 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='fat-loss-without-weight-loss-body-recomposition.html';">
-                    <div class="article-image">
-                        <img src="./img/a19.png" alt="ลดไขมันแต่น้ำหนักไม่ลด"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
-                        <span class="article-tag">ลดน้ำหนัก</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">27 พ.ย. 2026</p>
-                        <h3 class="article-title">เอวลดลงแต่ตัวเลขบนตาชั่งเท่าเดิม
-                            ทำความเข้าใจกลไกการลดไขมันที่น้ำหนักตัวไม่เปลี่ยน</h3>
-                    </div>
-                </article>
+            <!-- ส่วนแสดงผลแบบแบ่งกลุ่มหมวดหมู่ (Default View) -->
+            <section class="category-showcase-wrapper reveal-on-scroll" id="categoryShowcaseView">
+                <div class="showcase-inner-container">
+                    <div class="showcase-carousel-shell">
+                        <!-- ปุ่มย้อนกลับ (<) -->
+                        <button type="button" class="showcase-nav-btn prev-showcase" id="prevShowcaseBtn" aria-label="หมวดหมู่ก่อนหน้า">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
 
-                <!-- Article 16 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='male-urinary-symptoms-not-always-prostate.html';">
-                    <div class="article-image">
-                        <img src="./img/a17.png" alt="ปัสสาวะผิดปกติในผู้ชาย"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">สุขภาพผู้ชาย</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">27 พ.ย. 2026</p>
-                        <h3 class="article-title">ปัสสาวะไหลอ่อน ปัสสาวะไม่สุด และปวดปัสสาวะบ่อย: 3
-                            อาการผิดปกติที่ไม่ได้เกิดจากต่อมลูกหมากเสมอไป</h3>
-                    </div>
-                </article>
+                        <!-- พื้นที่แสดงผล 2 คอลัมน์ (เปลี่ยนหมวดหมู่ตามการกดเลื่อน) -->
+                        <div class="showcase-two-columns" id="showcaseColumnsContainer"></div>
 
-                <!-- Article 15 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='brain-fog-work-performance.html';">
-                    <div class="article-image">
-                        <img src="./img/a16.png" alt="สมองตื้อ คิดช้า สมาธิหลุดบ่อย"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">สมองและระบบประสาท</span>
+                        <!-- ปุ่มถัดไป (>) -->
+                        <button type="button" class="showcase-nav-btn next-showcase" id="nextShowcaseBtn" aria-label="หมวดหมู่ถัดไป">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
                     </div>
-                    <div class="article-content">
-                        <p class="article-date">19 พ.ย. 2026</p>
-                        <h3 class="article-title">
-                            สมองตื้อ คิดช้า สมาธิหลุดบ่อย เมื่อภาวะสมองล้าฉุดประสิทธิภาพคนวัยทำงาน
-                        </h3>
-                    </div>
-                </article>
 
-                <!-- Article 14 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='melasma-stubborn-causes-treatment.html';">
-                    <div class="article-image">
-                        <img src="./img/a14.jpg" alt="รอยฝ้า"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">ผิวพรรณและความงาม</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">17 พ.ย. 2026</p>
-                        <h3 class="article-title">
-                            ทำไมฝ้ารักษาไม่หาย? เจาะลึกฝ้าวัยทองและสาเหตุที่รอยฝ้าบนโหนกแก้มกลับมาเป็นซ้ำ
-                        </h3>
-                    </div>
-                </article>
+                    <!-- จุดบอกหน้า (Pagination Dots) -->
+                    <div class="showcase-dots" id="showcaseDots"></div>
+                </div>
+            </section>
 
-                <!-- Article 13 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='understanding-blood-lipid-panel-test-results.html';">
-                    <div class="article-image">
-                        <img src="./img/a13.png" alt="ไขมัน"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">หัวใจและหลอดเลือด</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">11 พ.ย. 2026</p>
-                        <h3 class="article-title">
-                            อ่านผลตรวจไขมันในเลือด: LDL, HDL, ไตรกลีเซอไรด์
-                            ตัวเลขแต่ละช่วงบอกอะไรเกี่ยวกับสุขภาพหลอดเลือด?
-                        </h3>
-                    </div>
-                </article>
+            <!-- ส่วนแสดงรายการบทความทั้งหมด / ผลการกรอง -->
+            <section class="all-articles-section reveal-on-scroll">
+                <div class="all-articles-header">
+                    <h2 class="sub-section-heading" id="articlesListHeading">บทความสุขภาพทั้งหมด</h2>
+                    <span class="result-counter" id="resultCounterText"></span>
+                </div>
 
-                <!-- Article 12 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='diabetes-without-symptoms.html';">
-                    <div class="article-image">
-                        <img src="./img/a12.png" alt="โรคเบาหวาน"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">เบาหวาน</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">11 พ.ย. 2026</p>
-                        <h3 class="article-title">
-                            ไม่มีอาการก็เป็นเบาหวานได้? วันเบาหวานโลก 2569 ชวนรู้ทันความเสี่ยงก่อนสาย
-                        </h3>
-                    </div>
-                </article>
+                <!-- Empty State กรณีค้นหาไม่พบ -->
+                <div class="empty-search-state" id="emptySearchState" style="display: none;">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <h3>ไม่พบบทความที่ตรงกับคำค้นหา</h3>
+                    <p>ลองเปลี่ยนคำค้นหาใหม่ หรือเลือกดูตามหมวดหมู่ด้านบน</p>
+                    <button type="button" class="btn-reset-filter" id="resetFilterBtn">ดูบทความทั้งหมด</button>
+                </div>
 
-                <!-- Article 11 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='nighttime-acid-reflux-habits-to-stop.html';">
-                    <div class="article-image">
-                        <img src="./img/a11.png" alt="กรดไหลย้อนตอนกลางคืน"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">ปรับสมดุลลำไส้</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">05 พ.ย. 2026</p>
-                        <h3 class="article-title">
-                            กรดไหลย้อนตอนกลางคืน นอนไม่ได้? 5 พฤติกรรมที่ควรเลิกก่อนเข้านอน
-                        </h3>
-                    </div>
-                </article>
+                <!-- ฐานข้อมูลการ์ดบทความทั้งหมด (จัดหมวดหมู่ตาม 10 ประเภทที่กำหนด) -->
+                <div class="articles" id="allArticlesGrid">
+                    <!-- เบาหวาน -->
+                    <article class="article-card" data-category="เบาหวาน"
+                        onclick="window.location.href='diabetes-eating-out-guide.html';">
+                        <div class="article-image">
+                            <img src="./img/a28.png" alt="คนเป็นเบาหวานกินอะไรได้บ้าง"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">เบาหวาน</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">15 ธ.ค. 2026</span>
+                            </div>
+                            <h3 class="article-title">หมูกระทะ บุฟเฟต์ ของหวาน: เทคนิคเลือกกินตามลำดับและจัดมื้ออาหารสำหรับคนเป็นเบาหวาน</h3>
+                        </div>
+                    </article>
 
-                <!-- Article 10 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='gout-vegetables-purine-guide.html';">
-                    <div class="article-image">
-                        <img src="./img/a10.png" alt="โรคเก๊าท์กินผักอะไรได้บ้าง"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">กระดูกและข้อ</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">05 พ.ย. 2026</p>
-                        <h3 class="article-title">
-                            โรคเก๊าท์กินผักอะไรได้บ้าง: ผักที่กินได้ ผักที่ควรระวัง และเข้าใจพิวรีนในผัก
-                        </h3>
-                    </div>
-                </article>
+                    <!-- 1. หูและการได้ยิน (1/2) -->
+                    <article class="article-card" data-category="หูและการได้ยิน"
+                        onclick="window.location.href='daily-hearing-health-checklist.html';">
+                        <div class="article-image">
+                            <img src="./img/a27.png" alt="การได้ยินลดลง"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
+                            <span class="article-tag">หูและการได้ยิน</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">08 ธ.ค. 2026</span>
+                            </div>
+                            <h3 class="article-title">เปิดทีวีเสียงดังขึ้นหรือถามซ้ำบ่อยโดยไม่รู้ตัว: เช็กสุขภาพการได้ยินของคุณและคนในบ้านผ่าน 7 สถานการณ์ประจำวัน</h3>
+                        </div>
+                    </article>
 
-                <!-- Article 1 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 1;"
-                    onclick="window.location.href='knee-osteoarthritis-symptoms.html';">
-                    <div class="article-image">
-                        <img src="./img/a1.png" alt="สัญญาณข้อเข่าเสื่อม"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">กระดูกและข้อ</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
-                        <h3 class="article-title">
-                            ลุกก็โอย นั่งก็โอย เจ็บหัวเข่าแปล๊บๆ ทุกครั้งที่ก้าวลงบันได สัญญาณข้อเข่าเสื่อมที่คนวัย 40+
-                            ต้องฟื้นฟูอย่างไรก่อนจะสาย?
-                        </h3>
-                    </div>
-                </article>
+                    <!-- 2. ลำไส้และการขับถ่าย (1/4) -->
+                    <article class="article-card" data-category="ลำไส้และการขับถ่าย"
+                        onclick="window.location.href='bowel-movement-after-eating.html';">
+                        <div class="article-image">
+                            <img src="./img/a25.png" alt="อาการลำไส้แปรปรวน"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
+                            <span class="article-tag">ลำไส้และการขับถ่าย</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">08 ธ.ค. 2026</span>
+                            </div>
+                            <h3 class="article-title">กินปุ๊บ ปวดท้องอยากถ่ายปั๊บ! ปฏิกิริยาปกติของลำไส้หรือสัญญาณลำไส้แปรปรวน</h3>
+                        </div>
+                    </article>
 
-                <!-- Article 2 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 2;"
-                    onclick="window.location.href='screen-time-blurry-vision.html';">
-                    <div class="article-image">
-                        <img src="./img/a2.png" alt="ดูแลสุขภาพดวงตา"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">สุขภาพสายตา</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
-                        <h3 class="article-title">
-                            หน้าจอมือถือทำลายดวงตามากกว่าที่คิด: วิธีดูแลตาพร่ามัว-ตาแห้งเรื้อรัง
-                            ภัยเงียบจากแสงสีฟ้าที่คนยุคปัจจุบันมองข้ามไม่ได้
-                        </h3>
-                    </div>
-                </article>
+                    <!-- 3. สุขภาพผู้ชาย (1/3) -->
+                    <article class="article-card" data-category="สุขภาพผู้ชาย"
+                        onclick="window.location.href='andropause-symptoms-in-men.html';">
+                        <div class="article-image">
+                            <img src="./img/a24.png" alt="วัยทองผู้ชาย"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
+                            <span class="article-tag">สุขภาพผู้ชาย</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">04 ธ.ค. 2026</span>
+                            </div>
+                            <h3 class="article-title">วัยทองผู้ชายไม่ได้มีแค่เรื่องบนเตียง: ความเปลี่ยนแปลงทางร่างกายและจิตใจที่หลายคนมองข้าม</h3>
+                        </div>
+                    </article>
 
-                <!-- Article 3 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 3;"
-                    onclick="window.location.href='age-related-hearing-loss.html';">
-                    <div class="article-image">
-                        <img src="./img/a3.png" alt="สัญญาณเตือนประสาทหูเสื่อม"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">ฟื้นฟูร่างกาย</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
-                        <h3 class="article-title">
-                            หูอื้อ ฟังไม่ชัด ต้องถามซ้ำบ่อย? รู้ทันสัญญาณประสาทหูเสื่อมตามวัย
-                        </h3>
-                    </div>
-                </article>
+                    <!-- 4. กระดูกและข้อต่อ (1/3) -->
+                    <article class="article-card" data-category="กระดูกและข้อต่อ"
+                        onclick="window.location.href='morning-joint-stiffness-fluid.html';">
+                        <div class="article-image">
+                            <img src="./img/a22.png" alt="ข้อฝืดหลังตื่นนอน"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
+                            <span class="article-tag">กระดูกและข้อต่อ</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">01 ธ.ค. 2026</span>
+                            </div>
+                            <h3 class="article-title">วิธีคลายความฝืดตึงของข้อต่อหลังตื่นนอน: เข้าใจบทบาทของน้ำหล่อเลี้ยงข้อต่อและการปลุกร่างกายยามเช้า</h3>
+                        </div>
+                    </article>
 
-                <!-- Article 4 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 4;"
-                    onclick="window.location.href='phone-use-toilet-hemorrhoids.html';">
-                    <div class="article-image">
-                        <img src="./img/a4.png" alt="ริดสีดวงทวารหนัก"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">ลำไส้และการขับถ่าย</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
-                        <h3 class="article-title">
-                            นั่งเล่นมือถือในห้องน้ำ เสี่ยงริดสีดวงทวารอย่างไร? รู้ทันพฤติกรรมที่ควรเลี่ยง
-                        </h3>
-                    </div>
-                </article>
+                    <!-- 5. ดวงตาและการมองเห็น (1/2) -->
+                    <article class="article-card" data-category="ดวงตาและการมองเห็น"
+                        onclick="window.location.href='cataract-glaucoma-vitreous-degeneration-comparison.html';">
+                        <div class="article-image">
+                            <img src="./img/a20.png" alt="ต้อหิน ต้อกระจก วุ้นในตาเสื่อม"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
+                            <span class="article-tag">ดวงตาและการมองเห็น</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">27 พ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">ต้อกระจก ต้อหิน วุ้นในตาเสื่อม: วิธีแยกความแตกต่างและสังเกตอาการเบื้องต้น</h3>
+                        </div>
+                    </article>
 
-                <!-- Article 5 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 4;"
-                    onclick="window.location.href='constipation-causes-habits.html';">
-                    <div class="article-image">
-                        <img src="./img/a5.png" alt="วิธีแก้ท้องผูก"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">ปรับสมดุลลำไส้</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
-                        <h3 class="article-title">
-                            เช็ก 3 พฤติกรรมที่อาจทำให้ท้องผูกมากขึ้น พร้อมวิธีดูแลระบบขับถ่าย
-                        </h3>
-                    </div>
-                </article>
+                    <!-- 6. ลดน้ำหนัก (1/2) -->
+                    <article class="article-card" data-category="ลดน้ำหนัก"
+                        onclick="window.location.href='fat-loss-without-weight-loss-body-recomposition.html';">
+                        <div class="article-image">
+                            <img src="./img/a19.png" alt="ลดไขมันแต่น้ำหนักไม่ลด"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';">
+                            <span class="article-tag">ลดน้ำหนัก</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">27 พ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">เอวลดลงแต่ตัวเลขบนตาชั่งเท่าเดิม ทำความเข้าใจกลไกการลดไขมันที่น้ำหนักตัวไม่เปลี่ยน</h3>
+                        </div>
+                    </article>
 
-                <!-- Article 6 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 4;"
-                    onclick="window.location.href='herbs-for-blood-sugar.html';">
-                    <div class="article-image">
-                        <img src="./img/a6.png" alt="สมุนไพรลดน้ำตาล"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">คุมเบาหวาน</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
-                        <h3 class="article-title">
-                            ไม่อยากกินยาคุมเบาหวานไปตลอดชีวิต? เผย 5 สมุนไพรธรรมชาติ ตัวช่วยฟื้นฟูตับอ่อน
-                            ลดระดับน้ำตาลในเลือด ดูแลเบาหวานจากภายใน
-                        </h3>
-                    </div>
-                </article>
+                    <!-- 7. สุขภาพผู้ชาย (2/3) -->
+                    <article class="article-card" data-category="สุขภาพผู้ชาย"
+                        onclick="window.location.href='male-urinary-symptoms-not-always-prostate.html';">
+                        <div class="article-image">
+                            <img src="./img/a17.png" alt="ปัสสาวะผิดปกติในผู้ชาย"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">สุขภาพผู้ชาย</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">27 พ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">ปัสสาวะไหลอ่อน ปัสสาวะไม่สุด และปวดปัสสาวะบ่อย: 3 อาการผิดปกติที่ไม่ได้เกิดจากต่อมลูกหมากเสมอไป</h3>
+                        </div>
+                    </article>
 
-                <!-- Article 7 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 4;"
-                    onclick="window.location.href='high-blood-pressure-symptoms.html';">
-                    <div class="article-image">
-                        <img src="./img/a7.png" alt="ความดันโลหิตสูง"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">หัวใจและหลอดเลือด</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
-                        <h3 class="article-title">
-                            สัญญาณเตือนความดันโลหิตสูง: วิธีสังเกตอาการ โดยไม่ต้องใช้เครื่องวัด
-                        </h3>
-                    </div>
-                </article>
+                    <!-- 8. สมองและระบบประสาท (1/1) -->
+                    <article class="article-card" data-category="สมองและระบบประสาท"
+                        onclick="window.location.href='brain-fog-work-performance.html';">
+                        <div class="article-image">
+                            <img src="./img/a16.png" alt="สมองตื้อ คิดช้า สมาธิหลุดบ่อย"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">สมองและระบบประสาท</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">19 พ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">สมองตื้อ คิดช้า สมาธิหลุดบ่อย เมื่อภาวะสมองล้าฉุดประสิทธิภาพคนวัยทำงาน</h3>
+                        </div>
+                    </article>
 
-                <!-- Article 8 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 4;"
-                    onclick="window.location.href='weight-loss-without-intense-exercise.html';">
-                    <div class="article-image">
-                        <img src="./img/a8.png" alt="เบิร์นไขมัน"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">ลดน้ำหนัก</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
-                        <h3 class="article-title">
-                            ลดน้ำหนักแบบคนขี้เกียจ: 5 เคล็ดลับเบิร์นไขมันเก่า ไม่ต้องออกกำลังกายหนักก็ลีนได้
-                        </h3>
-                    </div>
-                </article>
+                    <!-- 9. ผิวพรรณและความงาม (1/1) -->
+                    <article class="article-card" data-category="ผิวพรรณและความงาม"
+                        onclick="window.location.href='melasma-stubborn-causes-treatment.html';">
+                        <div class="article-image">
+                            <img src="./img/a14.jpg" alt="รอยฝ้า"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">ผิวพรรณและความงาม</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">17 พ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">ทำไมฝ้ารักษาไม่หาย? เจาะลึกฝ้าวัยทองและสาเหตุที่รอยฝ้าบนโหนกแก้มกลับมาเป็นซ้ำ</h3>
+                        </div>
+                    </article>
 
-                <!-- Article 9 -->
-                <article class="article-card reveal-on-scroll" style="--card-index: 4;"
-                    onclick="window.location.href='enlarged-prostate-symptoms.html';">
-                    <div class="article-image">
-                        <img src="./img/a9.png" alt="ต่อมลูกหมากโต"
-                            onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
-                            decoding="async">
-                        <span class="article-tag">สุขภาพชาย</span>
-                    </div>
-                    <div class="article-content">
-                        <p class="article-date">01 มิ.ย. 2026</p>
-                        <h3 class="article-title">
-                            เสื่อมสมรรถภาพ ปัสสาวะแสบขัด ฉี่กระปริบกระปรอย เจาะลึกปัญหาต่อมลูกหมากโตที่ชายวัย 50+
-                            ไม่ควรละเลย
-                        </h3>
-                    </div>
-                </article>
-            </div>
+                    <!-- 10. หัวใจและหลอดเลือด (1/2) -->
+                    <article class="article-card" data-category="หัวใจและหลอดเลือด"
+                        onclick="window.location.href='understanding-blood-lipid-panel-test-results.html';">
+                        <div class="article-image">
+                            <img src="./img/a13.png" alt="ไขมัน"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">หัวใจและหลอดเลือด</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">11 พ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">อ่านผลตรวจไขมันในเลือด: LDL, HDL, ไตรกลีเซอไรด์ ตัวเลขแต่ละช่วงบอกอะไรเกี่ยวกับสุขภาพหลอดเลือด?</h3>
+                        </div>
+                    </article>
+
+                    <!-- 11. เบาหวาน (1/2) -->
+                    <article class="article-card" data-category="เบาหวาน"
+                        onclick="window.location.href='diabetes-without-symptoms.html';">
+                        <div class="article-image">
+                            <img src="./img/a12.png" alt="โรคเบาหวาน"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">เบาหวาน</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">11 พ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">ไม่มีอาการก็เป็นเบาหวานได้? วันเบาหวานโลก 2569 ชวนรู้ทันความเสี่ยงก่อนสาย</h3>
+                        </div>
+                    </article>
+
+                    <!-- 12. ลำไส้และการขับถ่าย (2/4) -->
+                    <article class="article-card" data-category="ลำไส้และการขับถ่าย"
+                        onclick="window.location.href='nighttime-acid-reflux-habits-to-stop.html';">
+                        <div class="article-image">
+                            <img src="./img/a11.png" alt="กรดไหลย้อนตอนกลางคืน"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">ลำไส้และการขับถ่าย</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">05 พ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">กรดไหลย้อนตอนกลางคืน นอนไม่ได้? 5 พฤติกรรมที่ควรเลิกก่อนเข้านอน</h3>
+                        </div>
+                    </article>
+
+                    <!-- 13. กระดูกและข้อต่อ (2/3) -->
+                    <article class="article-card" data-category="กระดูกและข้อต่อ"
+                        onclick="window.location.href='gout-vegetables-purine-guide.html';">
+                        <div class="article-image">
+                            <img src="./img/a10.png" alt="โรคเก๊าท์กินผักอะไรได้บ้าง"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">กระดูกและข้อต่อ</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">05 พ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">โรคเก๊าท์กินผักอะไรได้บ้าง: ผักที่กินได้ ผักที่ควรระวัง และเข้าใจพิวรีนในผัก</h3>
+                        </div>
+                    </article>
+
+                    <!-- 14. กระดูกและข้อต่อ (3/3) -->
+                    <article class="article-card" data-category="กระดูกและข้อต่อ"
+                        onclick="window.location.href='knee-osteoarthritis-symptoms.html';">
+                        <div class="article-image">
+                            <img src="./img/a1.png" alt="สัญญาณข้อเข่าเสื่อม"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">กระดูกและข้อต่อ</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">01 มิ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">ลุกก็โอย นั่งก็โอย เจ็บหัวเข่าแปล๊บๆ ทุกครั้งที่ก้าวลงบันได สัญญาณข้อเข่าเสื่อมที่คนวัย 40+ ต้องฟื้นฟูอย่างไรก่อนจะสาย?</h3>
+                        </div>
+                    </article>
+
+                    <!-- 15. ดวงตาและการมองเห็น (2/2) -->
+                    <article class="article-card" data-category="ดวงตาและการมองเห็น"
+                        onclick="window.location.href='screen-time-blurry-vision.html';">
+                        <div class="article-image">
+                            <img src="./img/a2.png" alt="ดูแลสุขภาพดวงตา"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">ดวงตาและการมองเห็น</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">01 มิ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">หน้าจอมือถือทำลายดวงตามากกว่าที่คิด: วิธีดูแลตาพร่ามัว-ตาแห้งเรื้อรัง ภัยเงียบจากแสงสีฟ้าที่คนยุคปัจจุบันมองข้ามไม่ได้</h3>
+                        </div>
+                    </article>
+
+                    <!-- 16. หูและการได้ยิน (2/2) -->
+                    <article class="article-card" data-category="หูและการได้ยิน"
+                        onclick="window.location.href='age-related-hearing-loss.html';">
+                        <div class="article-image">
+                            <img src="./img/a3.png" alt="สัญญาณเตือนประสาทหูเสื่อม"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">หูและการได้ยิน</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">01 มิ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">หูอื้อ ฟังไม่ชัด ต้องถามซ้ำบ่อย? รู้ทันสัญญาณประสาทหูเสื่อมตามวัย</h3>
+                        </div>
+                    </article>
+
+                    <!-- 17. ลำไส้และการขับถ่าย (3/4) -->
+                    <article class="article-card" data-category="ลำไส้และการขับถ่าย"
+                        onclick="window.location.href='phone-use-toilet-hemorrhoids.html';">
+                        <div class="article-image">
+                            <img src="./img/a4.png" alt="ริดสีดวงทวารหนัก"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">ลำไส้และการขับถ่าย</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">01 มิ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">นั่งเล่นมือถือในห้องน้ำ เสี่ยงริดสีดวงทวารอย่างไร? รู้ทันพฤติกรรมที่ควรเลี่ยง</h3>
+                        </div>
+                    </article>
+
+                    <!-- 18. ลำไส้และการขับถ่าย (4/4) -->
+                    <article class="article-card" data-category="ลำไส้และการขับถ่าย"
+                        onclick="window.location.href='constipation-causes-habits.html';">
+                        <div class="article-image">
+                            <img src="./img/a5.png" alt="วิธีแก้ท้องผูก"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">ลำไส้และการขับถ่าย</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">01 มิ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">เช็ก 3 พฤติกรรมที่อาจทำให้ท้องผูกมากขึ้น พร้อมวิธีดูแลระบบขับถ่าย</h3>
+                        </div>
+                    </article>
+
+                    <!-- 19. เบาหวาน (2/2) -->
+                    <article class="article-card" data-category="เบาหวาน"
+                        onclick="window.location.href='herbs-for-blood-sugar.html';">
+                        <div class="article-image">
+                            <img src="./img/a6.png" alt="สมุนไพรลดน้ำตาล"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">เบาหวาน</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">01 มิ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">ไม่อยากกินยาคุมเบาหวานไปตลอดชีวิต? เผย 5 สมุนไพรธรรมชาติ ตัวช่วยฟื้นฟูตับอ่อน ลดระดับน้ำตาลในเลือด ดูแลเบาหวานจากภายใน</h3>
+                        </div>
+                    </article>
+
+                    <!-- 20. หัวใจและหลอดเลือด (2/2) -->
+                    <article class="article-card" data-category="หัวใจและหลอดเลือด"
+                        onclick="window.location.href='high-blood-pressure-symptoms.html';">
+                        <div class="article-image">
+                            <img src="./img/a7.png" alt="ความดันโลหิตสูง"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">หัวใจและหลอดเลือด</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">01 มิ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">สัญญาณเตือนความดันโลหิตสูง: วิธีสังเกตอาการ โดยไม่ต้องใช้เครื่องวัด</h3>
+                        </div>
+                    </article>
+
+                    <!-- 21. ลดน้ำหนัก (2/2) -->
+                    <article class="article-card" data-category="ลดน้ำหนัก"
+                        onclick="window.location.href='weight-loss-without-intense-exercise.html';">
+                        <div class="article-image">
+                            <img src="./img/a8.png" alt="เบิร์นไขมัน"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">ลดน้ำหนัก</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">01 มิ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">ลดน้ำหนักแบบคนขี้เกียจ: 5 เคล็ดลับเบิร์นไขมันเก่า ไม่ต้องออกกำลังกายหนักก็ลีนได้</h3>
+                        </div>
+                    </article>
+
+                    <!-- 22. สุขภาพผู้ชาย (3/3) -->
+                    <article class="article-card" data-category="สุขภาพผู้ชาย"
+                        onclick="window.location.href='enlarged-prostate-symptoms.html';">
+                        <div class="article-image">
+                            <img src="./img/a9.png" alt="ต่อมลูกหมากโต"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">สุขภาพผู้ชาย</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">01 มิ.ย. 2026</span>
+                            </div>
+                            <h3 class="article-title">เสื่อมสมรรถภาพ ปัสสาวะแสบขัด ฉี่กระปริบกระปรอย เจาะลึกปัญหาต่อมลูกหมากโตที่ชายวัย 50+ ไม่ควรละเลย</h3>
+                        </div>
+                    </article>
+                </div>
+
+                <nav class="articles-pagination" id="articlesPagination" aria-label="ตัวแบ่งหน้าบทความ"></nav>
+            </section>
         </div>
     </main>
 
     <contact-section></contact-section>
     <my-footer></my-footer>
 
-    <!-- Script สำหรับ Scroll Reveal Animation -->
-    <script src="./js/articlePage.js"></script>
+    <!-- JavaScript รวมอยู่ในไฟล์เดียวกัน -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // เช็กภาษาจาก URL หรือ <html lang="..."> เท่านั้น (ไม่เช็ก localStorage เพื่อไม่ให้ติดค่าเก่าตอนสลับกลับเป็น TH)
+            const isEn = () => {
+                const urlLang = new URLSearchParams(window.location.search).get("lang");
+                if (urlLang) return urlLang.toLowerCase().startsWith("en");
+                const htmlLang = (document.documentElement.getAttribute("lang") || "th").toLowerCase();
+                return htmlLang.startsWith("en");
+            };
+
+            const CAT_EN = {
+                "ลำไส้และการขับถ่าย": "Digestive Health",
+                "กระดูกและข้อต่อ": "Bones & Joints",
+                "หูและการได้ยิน": "Ears & Hearing",
+                "สุขภาพผู้ชาย": "Men's Wellness",
+                "ลดน้ำหนัก": "Weight Loss",
+                "ดวงตาและการมองเห็น": "Eye Health & Vision",
+                "หัวใจและหลอดเลือด": "Heart & Circulation",
+                "เบาหวาน": "Diabetes",
+                "สมองและระบบประสาท": "Brain & Nervous System",
+                "ผิวพรรณและความงาม": "Skin & Beauty"
+            };
+
+            const MONTH_TH_TO_EN = {
+                "ม.ค.": "Jan", "ก.พ.": "Feb", "มี.ค.": "Mar", "เม.ย.": "Apr",
+                "พ.ค.": "May", "มิ.ย.": "Jun", "ก.ค.": "Jul", "ส.ค.": "Aug",
+                "ก.ย.": "Sep", "ต.ค.": "Oct", "พ.ย.": "Nov", "ธ.ค.": "Dec"
+            };
+
+            const tCat = (thCat) => isEn() ? (CAT_EN[thCat] || thCat) : thCat;
+            const tDate = (thDate) => {
+                if (!isEn()) return thDate;
+                return thDate.replace(/(ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)/g, m => MONTH_TH_TO_EN[m] || m);
+            };
+
+            // 1. Scroll Reveal Animation
+            const revealElements = document.querySelectorAll(".reveal-on-scroll");
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-revealed");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 2. Elements & State
+            const allCards = Array.from(document.querySelectorAll("#allArticlesGrid .article-card"));
+            const categoryCards = document.querySelectorAll(".explore-cat-card[data-select-cat]");
+            const searchInput = document.getElementById("articleSearchInput");
+            const clearSearchBtn = document.getElementById("clearSearchBtn");
+            const resetFilterBtn = document.getElementById("resetFilterBtn");
+
+            const featuredSection = document.getElementById("featuredSection");
+            const categoryShowcaseView = document.getElementById("categoryShowcaseView");
+            const articlesListHeading = document.getElementById("articlesListHeading");
+            const resultCounterText = document.getElementById("resultCounterText");
+            const emptySearchState = document.getElementById("emptySearchState");
+            const allArticlesGrid = document.getElementById("allArticlesGrid");
+            const paginationContainer = document.getElementById("articlesPagination");
+
+            let activeCategory = "all";
+            let searchQuery = "";
+            let currentPage = 1;
+            const ITEMS_PER_PAGE = 12;
+
+            // 3. Editor's Pick & Trending
+            function populateFeaturedAndTrending() {
+                if (allCards.length === 0) return;
+
+                const extractCardData = (card) => {
+                    const imgEl = card.querySelector("img");
+                    const linkMatch = (card.getAttribute("onclick") || "").match(/['"]([^'"]+)['"]/);
+                    const rawCat = card.getAttribute("data-category") || "";
+                    const rawDate = card.querySelector(".article-date")?.textContent.trim() || "";
+                    return {
+                        href: linkMatch ? linkMatch[1] : "#",
+                        imgSrc: imgEl ? imgEl.getAttribute("src") : "",
+                        imgAlt: imgEl ? imgEl.getAttribute("alt") : "",
+                        category: tCat(rawCat),
+                        date: tDate(rawDate),
+                        title: card.querySelector(".article-title")?.textContent.trim() || "",
+                        excerpt: card.getAttribute("data-excerpt") || (isEn()
+                            ? "In-depth health insights, warning signs you shouldn't overlook, and practical self-care tips from the Siam-Healthy specialist team..."
+                            : "เจาะลึกสาระสุขภาพน่ารู้ สัญญาณเตือนที่ไม่ควรมองข้าม และแนวทางการดูแลตัวเองอย่างถูกวิธีจากทีมผู้เชี่ยวชาญ Siam-Healthy...")
+                    };
+                };
+
+                const latest1 = extractCardData(allCards[0]);
+                const editorPickCard = document.getElementById("editorPickCard");
+                if (editorPickCard) {
+                    editorPickCard.onclick = () => { window.location.href = latest1.href; };
+                    document.getElementById("editorPickImg").src = latest1.imgSrc;
+                    document.getElementById("editorPickImg").alt = latest1.imgAlt;
+                    document.getElementById("editorPickTag").textContent = latest1.category;
+                    document.getElementById("editorPickTitle").textContent = latest1.title;
+                    document.getElementById("editorPickExcerpt").textContent = latest1.excerpt;
+                    document.getElementById("editorPickDate").textContent = latest1.date;
+                }
+
+                const trendingListEl = document.getElementById("trendingArticlesList");
+                if (trendingListEl) {
+                    trendingListEl.innerHTML = "";
+                    const nextThree = allCards.slice(1, 4);
+                    nextThree.forEach(card => {
+                        const item = extractCardData(card);
+                        const a = document.createElement("a");
+                        a.href = item.href;
+                        a.className = "trending-item";
+                        a.innerHTML = `
+                            <img src="${item.imgSrc}" alt="${item.imgAlt}">
+                            <div class="trending-info">
+                                <h4>${item.title}</h4>
+                                <span>${item.category} • ${item.date}</span>
+                            </div>
+                        `;
+                        trendingListEl.appendChild(a);
+                    });
+                }
+            }
+
+            // 4. นับจำนวนบทความในแต่ละหมวดหมู่
+            const categoryCounts = {};
+            allCards.forEach(card => {
+                const cat = card.getAttribute("data-category");
+                categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+            });
+
+            function updateCategoryCounts() {
+                document.querySelectorAll("[data-cat-count]").forEach(el => {
+                    const cat = el.getAttribute("data-cat-count");
+                    const count = cat === "all" ? allCards.length : (categoryCounts[cat] || 0);
+                    el.textContent = isEn()
+                        ? `${count} ${count === 1 ? "article" : "articles"}`
+                        : `${count} บทความ`;
+                });
+            }
+
+            // 5. Showcase Carousel
+            const showcaseCategories = [
+                "ลำไส้และการขับถ่าย",
+                "กระดูกและข้อต่อ",
+                "หูและการได้ยิน",
+                "สุขภาพผู้ชาย",
+                "ลดน้ำหนัก",
+                "ดวงตาและการมองเห็น",
+                "หัวใจและหลอดเลือด",
+                "เบาหวาน",
+                "สมองและระบบประสาท",
+                "ผิวพรรณและความงาม"
+            ];
+
+            let showcasePage = 0;
+            const colsPerPage = 2;
+            const totalShowcasePages = Math.ceil(showcaseCategories.length / colsPerPage);
+
+            const showcaseContainer = document.getElementById("showcaseColumnsContainer");
+            const prevShowcaseBtn = document.getElementById("prevShowcaseBtn");
+            const nextShowcaseBtn = document.getElementById("nextShowcaseBtn");
+            const showcaseDots = document.getElementById("showcaseDots");
+
+            function renderShowcasePage(pageIndex) {
+                if (!showcaseContainer) return;
+                showcaseContainer.innerHTML = "";
+
+                const start = pageIndex * colsPerPage;
+                const currentCats = showcaseCategories.slice(start, start + colsPerPage);
+
+                currentCats.forEach(catName => {
+                    const groupDiv = document.createElement("div");
+                    groupDiv.className = "showcase-group fade-in-slide";
+
+                    const headerDiv = document.createElement("div");
+                    headerDiv.className = "showcase-header";
+                    headerDiv.innerHTML = isEn()
+                        ? `<h2>Category: ${tCat(catName)}</h2>
+                           <button type="button" class="view-cat-all-btn" data-select-cat="${catName}">
+                               View All <i class="fa-solid fa-chevron-right"></i>
+                           </button>`
+                        : `<h2>หมวดหมู่: ${catName}</h2>
+                           <button type="button" class="view-cat-all-btn" data-select-cat="${catName}">
+                               ดูทั้งหมด <i class="fa-solid fa-chevron-right"></i>
+                           </button>`;
+
+                    headerDiv.querySelector(".view-cat-all-btn").addEventListener("click", () => {
+                        setCategoryFilter(catName);
+                        articlesListHeading.scrollIntoView({ behavior: "smooth", block: "start" });
+                    });
+
+                    const miniGrid = document.createElement("div");
+                    miniGrid.className = "showcase-mini-grid";
+
+                    const matched = allCards.filter(c => c.getAttribute("data-category") === catName).slice(0, 3);
+                    matched.forEach(card => {
+                        const clone = card.cloneNode(true);
+                        clone.style.display = "flex";
+                        clone.classList.add("is-revealed");
+                        miniGrid.appendChild(clone);
+                    });
+
+                    groupDiv.appendChild(headerDiv);
+                    groupDiv.appendChild(miniGrid);
+                    showcaseContainer.appendChild(groupDiv);
+                });
+
+                if (showcaseDots) {
+                    showcaseDots.innerHTML = "";
+                    for (let i = 0; i < totalShowcasePages; i++) {
+                        const dot = document.createElement("button");
+                        dot.type = "button";
+                        dot.className = `showcase-dot ${i === pageIndex ? "active" : ""}`;
+                        dot.setAttribute("aria-label", isEn() ? `Page ${i + 1}` : `หน้าที่ ${i + 1}`);
+                        dot.addEventListener("click", () => {
+                            showcasePage = i;
+                            renderShowcasePage(showcasePage);
+                        });
+                        showcaseDots.appendChild(dot);
+                    }
+                }
+            }
+
+            if (prevShowcaseBtn && nextShowcaseBtn) {
+                prevShowcaseBtn.addEventListener("click", () => {
+                    showcasePage = (showcasePage - 1 + totalShowcasePages) % totalShowcasePages;
+                    renderShowcasePage(showcasePage);
+                });
+
+                nextShowcaseBtn.addEventListener("click", () => {
+                    showcasePage = (showcasePage + 1) % totalShowcasePages;
+                    renderShowcasePage(showcasePage);
+                });
+            }
+
+            // 6. Pagination
+            function renderPagination(totalPages) {
+                if (!paginationContainer) return;
+                paginationContainer.innerHTML = "";
+
+                if (totalPages <= 1) {
+                    paginationContainer.style.display = "none";
+                    return;
+                }
+
+                paginationContainer.style.display = "flex";
+
+                const prevBtn = document.createElement("button");
+                prevBtn.type = "button";
+                prevBtn.className = "page-nav-btn";
+                prevBtn.innerHTML = `<i class="fa-solid fa-chevron-left"></i>`;
+                prevBtn.disabled = currentPage === 1;
+                prevBtn.setAttribute("aria-label", isEn() ? "Previous page" : "หน้าก่อนหน้า");
+                prevBtn.addEventListener("click", () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        applyFilters(true);
+                    }
+                });
+                paginationContainer.appendChild(prevBtn);
+
+                for (let page = 1; page <= totalPages; page++) {
+                    const pageBtn = document.createElement("button");
+                    pageBtn.type = "button";
+                    pageBtn.className = `page-num-btn ${page === currentPage ? "active" : ""}`;
+                    pageBtn.textContent = page;
+                    pageBtn.setAttribute("aria-label", isEn() ? `Page ${page}` : `หน้าที่ ${page}`);
+                    pageBtn.addEventListener("click", () => {
+                        if (currentPage !== page) {
+                            currentPage = page;
+                            applyFilters(true);
+                        }
+                    });
+                    paginationContainer.appendChild(pageBtn);
+                }
+
+                const nextBtn = document.createElement("button");
+                nextBtn.type = "button";
+                nextBtn.className = "page-nav-btn";
+                nextBtn.innerHTML = `<i class="fa-solid fa-chevron-right"></i>`;
+                nextBtn.disabled = currentPage === totalPages;
+                nextBtn.setAttribute("aria-label", isEn() ? "Next page" : "หน้าถัดไป");
+                nextBtn.addEventListener("click", () => {
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        applyFilters(true);
+                    }
+                });
+                paginationContainer.appendChild(nextBtn);
+            }
+
+            // 7. Filter & Slice
+            function applyFilters(shouldScroll = false) {
+                const isDefaultView = activeCategory === "all" && searchQuery === "";
+
+                featuredSection.style.display = isDefaultView ? "block" : "none";
+                categoryShowcaseView.style.display = isDefaultView ? "block" : "none";
+
+                const matchedCards = allCards.filter(card => {
+                    const cardCat = card.getAttribute("data-category");
+                    const cardCatEn = (CAT_EN[cardCat] || "").toLowerCase();
+                    const titleText = card.querySelector(".article-title").textContent.toLowerCase();
+                    const matchCat = activeCategory === "all" || cardCat === activeCategory;
+                    const matchQuery = searchQuery === "" || titleText.includes(searchQuery) || cardCat.toLowerCase().includes(searchQuery) || cardCatEn.includes(searchQuery);
+                    return matchCat && matchQuery;
+                });
+
+                const visibleCount = matchedCards.length;
+                const totalPages = Math.max(1, Math.ceil(visibleCount / ITEMS_PER_PAGE));
+                if (currentPage > totalPages) currentPage = totalPages;
+
+                const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+                const endIndex = startIndex + ITEMS_PER_PAGE;
+                const pageSlice = new Set(matchedCards.slice(startIndex, endIndex));
+
+                allCards.forEach(card => {
+                    if (pageSlice.has(card)) {
+                        card.style.display = "flex";
+                        card.classList.add("is-revealed");
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+
+                const en = isEn();
+                if (isDefaultView) {
+                    articlesListHeading.textContent = en ? "All Health Articles" : "บทความสุขภาพทั้งหมด";
+                } else if (activeCategory !== "all" && searchQuery === "") {
+                    articlesListHeading.textContent = en ? `Category: ${tCat(activeCategory)}` : `หมวดหมู่: ${activeCategory}`;
+                } else if (activeCategory === "all" && searchQuery !== "") {
+                    articlesListHeading.textContent = en ? `Search results for "${searchInput.value.trim()}"` : `ผลการค้นหา "${searchInput.value.trim()}"`;
+                } else {
+                    articlesListHeading.textContent = en
+                        ? `Category: ${tCat(activeCategory)} • Search "${searchInput.value.trim()}"`
+                        : `หมวดหมู่: ${activeCategory} • ค้นหา "${searchInput.value.trim()}"`;
+                }
+
+                if (visibleCount === 0) {
+                    resultCounterText.textContent = en ? "Showing 0 articles" : "แสดง 0 บทความ";
+                } else if (totalPages > 1) {
+                    resultCounterText.textContent = en
+                        ? `Showing ${startIndex + 1}–${Math.min(endIndex, visibleCount)} of ${visibleCount} articles`
+                        : `แสดง ${startIndex + 1}–${Math.min(endIndex, visibleCount)} จาก ${visibleCount} บทความ`;
+                } else {
+                    resultCounterText.textContent = en
+                        ? `Showing ${visibleCount} ${visibleCount === 1 ? "article" : "articles"}`
+                        : `แสดง ${visibleCount} บทความ`;
+                }
+
+                emptySearchState.style.display = visibleCount === 0 ? "block" : "none";
+                allArticlesGrid.style.display = visibleCount === 0 ? "none" : "grid";
+
+                renderPagination(totalPages);
+
+                if (shouldScroll && articlesListHeading) {
+                    articlesListHeading.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+
+            function setCategoryFilter(category) {
+                activeCategory = category;
+                currentPage = 1;
+                categoryCards.forEach(card => {
+                    card.classList.toggle("active", card.getAttribute("data-select-cat") === category);
+                });
+                applyFilters();
+            }
+
+            categoryCards.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    setCategoryFilter(btn.getAttribute("data-select-cat"));
+                });
+            });
+
+            searchInput.addEventListener("input", () => {
+                searchQuery = searchInput.value.trim().toLowerCase();
+                currentPage = 1;
+                clearSearchBtn.style.display = searchQuery ? "flex" : "none";
+
+                if (searchQuery !== "" && activeCategory !== "all") {
+                    activeCategory = "all";
+                    categoryCards.forEach(card => {
+                        card.classList.toggle("active", card.getAttribute("data-select-cat") === "all");
+                    });
+                }
+
+                applyFilters();
+            });
+
+            clearSearchBtn.addEventListener("click", () => {
+                searchInput.value = "";
+                searchQuery = "";
+                currentPage = 1;
+                clearSearchBtn.style.display = "none";
+                applyFilters();
+                searchInput.focus();
+            });
+
+            resetFilterBtn.addEventListener("click", () => {
+                searchInput.value = "";
+                searchQuery = "";
+                currentPage = 1;
+                clearSearchBtn.style.display = "none";
+                setCategoryFilter("all");
+            });
+
+            const refreshAllDynamicUI = () => {
+                updateCategoryCounts();
+                populateFeaturedAndTrending();
+                renderShowcasePage(showcasePage);
+                applyFilters(false);
+            };
+
+            refreshAllDynamicUI();
+            setTimeout(refreshAllDynamicUI, 250);
+            setTimeout(refreshAllDynamicUI, 800);
+
+            // ดักจับเมื่อกดสลับภาษา TH <-> EN เพื่ออัปเดตส่วนที่ JS สร้างขึ้นใหม่ทันที
+            new MutationObserver(() => {
+                refreshAllDynamicUI();
+                setTimeout(refreshAllDynamicUI, 150);
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+        });
+    </script>
 </body>
 
 </html>

@@ -21,5 +21,21 @@
  "ต่อมลูกหมากโต": "Enlarged prostate",
  "สุขภาพชาย": "Men's health",
  "01 ธ.ค. 2026": "01 Dec 2026",
- "หูและการได้ยิน": "Ears & Hearing"
+ "หูและการได้ยิน": "Ears & Hearing",
+ "ค้นหาบทความหรือหัวข้อสุขภาพ...": "Search articles or health topics...",
+ "ล้างคำค้นหา": "Clear search",
+ "สำรวจตามหมวดหมู่": "Explore by Category",
+ "ทั้งหมด": "All",
+ "บทความแนะนำ & ยอดนิยม": "Featured & Trending Articles",
+ "บทความแนะนำประจำสัปดาห์ (Editor's Pick)": "Editor's Pick of the Week",
+ "เจาะลึกสาระสุขภาพน่ารู้ สัญญาณเตือนที่ไม่ควรมองข้าม และแนวทางการดูแลตัวเองอย่างถูกวิธีจากทีมผู้เชี่ยวชาญ Siam-Healthy...": "In-depth health insights, warning signs you shouldn't overlook, and practical self-care tips from the Siam-Healthy specialist team...",
+ "อ่านต่อ": "Read More <i class=\"fa-solid fa-arrow-right\"></i>",
+ "บทความยอดนิยมประจำสัปดาห์ (Trending Articles)": "Trending Articles This Week",
+ "หมวดหมู่ก่อนหน้า": "Previous categories",
+ "หมวดหมู่ถัดไป": "Next categories",
+ "บทความสุขภาพทั้งหมด": "All Health Articles",
+ "ไม่พบบทความที่ตรงกับคำค้นหา": "No articles found matching your search",
+ "ลองเปลี่ยนคำค้นหาใหม่ หรือเลือกดูตามหมวดหมู่ด้านบน": "Try a different keyword or select a category above.",
+ "ดูบทความทั้งหมด": "View All Articles",
+ "ตัวแบ่งหน้าบทความ": "Article pagination"
 }

@@ -313,26 +313,35 @@
                 }
             });
 
-            // ทำแค่ครั้งเดียว ป้องกัน Event ซ้อนกันถ้าโหลดใหม่จาก Network
             if (!isLogicInitialized) {
+                const sidebarList = document.querySelector('.sidebar ul');
+                const allSidebarLinks = document.querySelectorAll('.sidebar ul li a');
+
+                // ตั้งค่า active เริ่มต้นจาก URL (?category=...)
                 const urlParams = new URLSearchParams(window.location.search);
                 const categoryParam = urlParams.get('category');
                 if (categoryParam) {
-                    const targetBtn = document.querySelector(`.category-btn[data-category="${categoryParam}"]`);
-                    if (targetBtn) {
-                        categoryBtns.forEach(b => b.classList.remove('active'));
-                        targetBtn.classList.add('active');
-                    }
+                    allSidebarLinks.forEach(link => {
+                        const linkCat = getCategoryFromLink(link);
+                        if (linkCat === categoryParam) {
+                            allSidebarLinks.forEach(b => b.classList.remove('active'));
+                            link.classList.add('active');
+                        }
+                    });
                 }
 
-                categoryBtns.forEach(btn => {
-                    btn.addEventListener('click', (e) => {
+                // ใช้ Event Delegation ดักคลิกที่ .sidebar ul เพื่อรองรับแม้ i18n จะเขียนทับแท็ก <a> ใหม่
+                if (sidebarList) {
+                    sidebarList.addEventListener('click', (e) => {
+                        const clickedLink = e.target.closest('a');
+                        if (!clickedLink) return;
+
                         e.preventDefault();
-                        categoryBtns.forEach(b => b.classList.remove('active'));
-                        btn.classList.add('active');
+                        document.querySelectorAll('.sidebar ul li a').forEach(b => b.classList.remove('active'));
+                        clickedLink.classList.add('active');
                         updateProductsUI();
                     });
-                });
+                }
 
                 isLogicInitialized = true;
             }
@@ -340,10 +349,19 @@
             updateProductsUI();
         }
 
+        // ฟังก์ชันช่วยดึงชื่อหมวดหมู่ทั้งจาก data-category และจาก ?category= ใน href
+        function getCategoryFromLink(linkEl) {
+            if (!linkEl) return 'all';
+            if (linkEl.dataset.category) return linkEl.dataset.category;
+            const href = linkEl.getAttribute('href') || '';
+            const match = href.match(/[?&]category=([^&]+)/);
+            return match ? match[1] : 'all';
+        }
+
         function updateProductsUI() {
             try {
-                const activeBtn = document.querySelector('.category-btn.active');
-                const selectedCategory = activeBtn ? activeBtn.getAttribute('data-category') : 'all';
+                const activeBtn = document.querySelector('.sidebar ul li a.active');
+                const selectedCategory = getCategoryFromLink(activeBtn);
                 const sortedCards = [...productCards].sort(
                     (a, b) => parseInt(a.dataset.originalIndex) - parseInt(b.dataset.originalIndex)
                 );
@@ -371,7 +389,10 @@
                 });
 
                 if (productCountText) {
-                    productCountText.textContent = `${visibleIndex} ผลิตภัณฑ์`;
+                    const isEn = document.documentElement.lang === 'en';
+                    productCountText.textContent = isEn
+                        ? `${visibleIndex} products`
+                        : `${visibleIndex} ผลิตภัณฑ์`;
                 }
             } catch (e) {
                 console.error('Error in UI rendering:', e);
