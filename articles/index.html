@@ -122,6 +122,11 @@
                         <h3>ผิวพรรณและความงาม</h3>
                         <p class="cat-article-count" data-cat-count="ผิวพรรณและความงาม">0 บทความ</p>
                     </button>
+                    <button type="button" class="explore-cat-card tone-cyan" data-select-cat="ระบบภูมิคุ้มกัน">
+                        <div class="explore-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                        <h3>ระบบภูมิคุ้มกัน</h3>
+                        <p class="cat-article-count" data-cat-count="ระบบภูมิคุ้มกัน">0 บทความ</p>
+                    </button>
                 </div>
             </section>
 
@@ -199,6 +204,23 @@
 
                 <!-- ฐานข้อมูลการ์ดบทความทั้งหมด (จัดหมวดหมู่ตาม 10 ประเภทที่กำหนด) -->
                 <div class="articles" id="allArticlesGrid">
+                    <!-- หัวใจและหลอดเลือด -->
+                    <article class="article-card" data-category="หัวใจและหลอดเลือด"
+                        onclick="window.location.href='varicose-veins-venous-health.html';">
+                        <div class="article-image">
+                            <img src="./img/a29.png" alt="เส้นเลือดขอด"
+                                onerror="this.onerror=null; this.parentNode.innerText='รูปภาพบทความ';" loading="lazy"
+                                decoding="async">
+                            <span class="article-tag">หัวใจและหลอดเลือด</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta-row">
+                                <span class="article-date">18 ธ.ค. 2026</span>
+                            </div>
+                            <h3 class="article-title">เส้นเลือดขอดไม่ใช่แค่เรื่องความสวยงาม: ผลกระทบของหลอดเลือดดำที่ทำงานผิดปกติต่อสุขภาพขา</h3>
+                        </div>
+                    </article>
+
                     <!-- เบาหวาน -->
                     <article class="article-card" data-category="เบาหวาน"
                         onclick="window.location.href='diabetes-eating-out-guide.html';">
@@ -614,7 +636,8 @@
                 "หัวใจและหลอดเลือด": "Heart & Circulation",
                 "เบาหวาน": "Diabetes",
                 "สมองและระบบประสาท": "Brain & Nervous System",
-                "ผิวพรรณและความงาม": "Skin & Beauty"
+                "ผิวพรรณและความงาม": "Skin & Beauty",
+                "ระบบภูมิคุ้มกัน": "Immune System"
             };
 
             const MONTH_TH_TO_EN = {
@@ -745,7 +768,8 @@
                 "หัวใจและหลอดเลือด",
                 "เบาหวาน",
                 "สมองและระบบประสาท",
-                "ผิวพรรณและความงาม"
+                "ผิวพรรณและความงาม",
+                "ระบบภูมิคุ้มกัน"
             ];
 
             let showcasePage = 0;
