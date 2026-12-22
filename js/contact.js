@@ -37,7 +37,9 @@ class ContactSection extends HTMLElement {
               <ul class="footer-links">
                 <li><a href="/index.html">หน้าแรก</a></li>
                 <li><a href="/shop">ผลิตภัณฑ์ทั้งหมด</a></li>
-                <li><a href="/articles">บทความสุขภาพ</a></li>
+                <li><a href="/th/ingredients/">คลังความรู้ส่วนผสม</a></li>
+                <li><a href="/th/wellness/">หัวข้อสุขภาพ</a></li>
+                <li><a href="/articles">บทความ</a></li>
                 <li><a href="/about">เกี่ยวกับเรา</a></li>
                 <li><a href="/cart">ตะกร้าสินค้า</a></li>
               </ul>
@@ -47,13 +49,15 @@ class ContactSection extends HTMLElement {
             <div class="footer-col">
               <h3 class="footer-heading">CONCERNS</h3>
               <ul class="footer-links">
-                <li><a href="/shop/?category=eyes-ears">สายตาและการได้ยิน</a></li>
+                <li><a href="/shop/?category=eyes-ears">ดวงตาและการมองเห็น</a></li>
                 <li><a href="/shop/?category=mens-health">สุขภาพผู้ชาย</a></li>
-                <li><a href="/shop/?category=skin-aging">ผิวพรรณและชะลอวัย</a></li>
-                <li><a href="/shop/?category=weight-metabolism">หุ่นและระบบเผาพลาญ</a></li>
+                <li><a href="/shop/?category=skin-aging">ผิวพรรณและความงาม</a></li>
+                <li><a href="/shop/?category=weight-metabolism">ลดน้ำหนักและการเผาผลาญ</a></li>
                 <li><a href="/shop/?category=gut-digestive">ลำไส้และการขับถ่าย</a></li>
-                <li><a href="/shop/?category=bone-immunity">กระดูก ข้อ และภูมิคุ้มกัน</a></li>
-                <li><a href="/shop/?category=blood-sugar">ระบบหัวใจและหลอดเลือด</a></li>
+                <li><a href="/shop/?category=bone-immunity">กระดูกและข้อต่อ</a></li>
+                <li><a href="/shop/?category=blood-sugar">หัวใจและหลอดเหลือด</a></li>
+                <li><a href="/shop/?category=immunity">ระบบภูมิคุ้มกัน</a></li>
+                <li><a href="/shop/?category=brain-nervous">สมองและระบบประสาท</a></li>
               </ul>
             </div>
 

@@ -605,114 +605,97 @@ class MyHeader extends HTMLElement {
     }
   }
 
-  initSearchSystem() {
-    const input = this.querySelector("#searchInput");
-    const resultsContainer = this.querySelector("#searchResults");
+  async loadDynamicSearchData() {
+    // ถ้ามี Cache ที่มี "สินค้า" อยู่แล้ว ให้ใช้ได้เลย
+    if (this.cachedSearchData && this.cachedSearchData.some((i) => i.type === "product")) {
+      return this.cachedSearchData;
+    }
 
-    const searchData = [
-      {
-        name: "Andicellix (แอนไดเซลลิกซ์)",
-        type: "product",
-        tag: "การได้ยิน, หูอื้อ, หูดับ, เสียงดังในหู, เสียงจิ้งหรีด, บ้านหมุน, เส้นประสาทหู",
-        url: "/shop/product.html?id=1",
-      },
-      {
-        name: "Astin (แอสติน)",
-        type: "product",
-        tag: "เบาหวาน, คุมน้ำตาล, ความดัน, ไขมันในเลือด, หัวใจ, หลอดเลือด, ชาปลายมือปลายเท้า",
-        url: "/shop/product.html?id=2",
-      },
-      {
-        name: "Back Pro (แบคโปร)",
-        type: "product",
-        tag: "ต่อมลูกหมาก, ต่อมลูกหมากโต, ปัสสาวะบ่อย, ปัสสาวะไม่สุด, สุขภาพเพศชาย, ฮอร์โมนชาย",
-        url: "/shop/product.html?id=3",
-      },
-      {
-        name: "Black Rhino (แบล็ก ไรโน)",
-        type: "product",
-        tag: "ต่อมลูกหมาก, ฮอร์โมนเพศชาย, สมรรถภาพ, ปัสสาวะแสบขัด, อ่อนเพลีย",
-        url: "/shop/product.html?id=4",
-      },
-      {
-        name: "Carthisin (คาร์ธิซิน)",
-        type: "product",
-        tag: "กระดูก, ข้อต่อ, ปวดเข่า, ข้อเข่าเสื่อม, น้ำเลี้ยงข้อ, เก๊าท์, กระดูกพรุน",
-        url: "/shop/product.html?id=5",
-      },
-      {
-        name: "Elsie (เอลซี่)",
-        type: "product",
-        tag: "ผิวหนัง, เชื้อรา, สะเก็ดเงิน, เล็บเปราะ, เชื้อราที่เล็บ, ภูมิคุ้มกันผิว, ผิวอักเสบ",
-        url: "/shop/product.html?id=6",
-      },
-      {
-        name: "Extera (เอ็กซ์ทีร่า)",
-        type: "product",
-        tag: "ดีท็อกซ์ลำไส้, พยาธิ, ปรสิต, หูด, ติ่งเนื้อ, ท้องผูก, ขับถ่าย, ภูมิคุ้มกัน",
-        url: "/shop/product.html?id=7",
-      },
-      {
-        name: "Genesis Caps (จินิซิส แคปส์)",
-        type: "product",
-        tag: "การได้ยิน, หูอื้อ, เสียงวิ้งในหู, น้ำในหูไม่เท่ากัน, เวียนหัว, บ้านหมุน, เส้นประสาทหู",
-        url: "/shop/product.html?id=8",
-      },
-      {
-        name: "Geralox (จีราล็อกซ์)",
-        type: "product",
-        tag: "ริดสีดวงทวาร, ติ่งริดสีดวง, ขับถ่าย, ท้องผูกเรื้อรัง, ลำไส้, ถ่ายเป็นเลือด",
-        url: "/shop/product.html?id=9",
-      },
-      {
-        name: "Helmina (เฮลมีน่า)",
-        type: "product",
-        tag: "ดีท็อกซ์, ลำไส้, หูดติ่งเนื้อ, พยาธิ, สารพิษตกค้าง, ท้องอืด, ท้องเฟ้อ",
-        url: "/shop/product.html?id=10",
-      },
-      {
-        name: "Oclarizin (โอคลาริซิน)",
-        type: "product",
-        tag: "ดวงตา, สายตา, ตาพร่ามัว, ตาแห้ง, ต้อกระจก, ต้อหิน, ต้อลม, แสงสีฟ้า",
-        url: "/shop/product.html?id=11",
-      },
-      {
-        name: "Onix (โอนิกซ์)",
-        type: "product",
-        tag: "ลดน้ำหนัก, กระตุ้นเผาผลาญ, บล็อกแป้ง, บล็อกไขมัน, คุมหิว, เซลลูไลท์, สัดส่วน",
-        url: "/shop/product.html?id=12",
-      },
-      {
-        name: "Philola (ฟิโลล่า)",
-        type: "product",
-        tag: "ดวงตา, สายตา, ตาพร่ามัว, ตาแห้ง, โรคต้อ, จอประสาทตา, ปวดกระบอกตา",
-        url: "/shop/product.html?id=13",
-      },
-      {
-        name: "S-Complex (เอส-คอมเพล็กซ์)",
-        type: "product",
-        tag: "ผิวขาวใส, ลดริ้วรอย, ฝ้ากระ, จุดด่างดำ, คอลลาเจน, ยกกระชับหน้า, หน้าเด็ก",
-        url: "/shop/product.html?id=14",
-      },
-      {
-        name: "T-Chrome (ที-โครม)",
-        type: "product",
-        tag: "ลดน้ำหนัก, ระบบเผาผลาญ, คุมน้ำตาล, เซลลูไลท์, คุมหิว, ลดความอยากอาหาร",
-        url: "/shop/product.html?id=15",
-      },
-      {
-        name: "Turbine (เทอร์บิน)",
-        type: "product",
-        tag: "ต่อมลูกหมาก, ปัสสาวะ, สุขภาพเพศชาย, สมรรถภาพ, พละกำลัง, ไหลเวียนเลือด",
-        url: "/shop/product.html?id=16",
-      },
-      {
-        name: "Cartirex (คาร์ติเร็กซ์)",
-        type: "product",
-        tag: "กระดูก, ข้อต่อ, ปวดข้อ, ข้อเข่าเสื่อม, เพิ่มมวลกระดูก, อักเสบข้อ",
-        url: "/shop/product.html?id=17",
-      },
+    const API_URL = `${window.location.origin}/products`;
+    const dynamicItems = [];
+    let productsLoaded = false;
 
+    // ฟังก์ชันช่วยแปลงข้อมูลสินค้าจาก API / Cache เป็นรูปแบบ Search Item
+    const pushProducts = (list) => {
+      if (!Array.isArray(list)) return;
+      list
+        .filter((p) => p && p.name && p.isActive !== false && String(p.isActive) !== "false")
+        .forEach((p) => {
+          const cleanDesc = (p.description || "").replace(/<[^>]*>?/gm, "");
+          const cleanTitle = p.title || "";
+          dynamicItems.push({
+            name: p.name,
+            type: "product",
+            tag: `${cleanTitle} ${cleanDesc} ${p.category || ""} สินค้า ผลิตภัณฑ์`.trim(),
+            url: `/shop/product.html?id=${p.id}`,
+          });
+        });
+    };
+
+    // 1. ดึงข้อมูลสินค้าจาก Backend API (ใช้ origin เดียวกับหน้า Shop)
+    try {
+      const res = await fetch(API_URL);
+      if (res.ok) {
+        const products = await res.json();
+        const productList = Array.isArray(products)
+          ? products
+          : Array.isArray(products?.data)
+            ? products.data
+            : [];
+        if (productList.length > 0) {
+          pushProducts(productList);
+          productsLoaded = true;
+        }
+      } else {
+        console.warn("Search: /products ตอบกลับสถานะ", res.status);
+      }
+    } catch (err) {
+      console.warn("Search: โหลดสินค้าจาก API ไม่สำเร็จ", err);
+    }
+
+    // 1.5 Fallback: ถ้า API ไม่ตอบสนอง ให้ดึงจาก Cache ของหน้า Shop แทน
+    if (!productsLoaded) {
+      try {
+        const shopCache = localStorage.getItem("siam_healthy_shop_products_cache");
+        if (shopCache) {
+          const cachedProducts = JSON.parse(shopCache);
+          pushProducts(cachedProducts);
+          if (cachedProducts.length > 0) productsLoaded = true;
+        }
+      } catch (e) {}
+    }
+
+    // 2. ดึงข้อมูลบทความทั้งหมดจากหน้า /articles/index.html อัตโนมัติ
+    try {
+      const res = await fetch("/articles/index.html");
+      if (res.ok) {
+        const htmlText = await res.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(htmlText, "text/html");
+        const cards = doc.querySelectorAll("#allArticlesGrid .article-card");
+
+        cards.forEach((card) => {
+          const title = card.querySelector(".article-title")?.textContent.trim();
+          const category = card.getAttribute("data-category") || "";
+          const onclickAttr = card.getAttribute("onclick") || "";
+          const urlMatch = onclickAttr.match(/['"]([^'"]+\.html)['"]/);
+
+          if (title && urlMatch) {
+            dynamicItems.push({
+              name: title,
+              type: "article",
+              tag: `บทความ, ${category}`,
+              url: `/articles/${urlMatch[1]}`,
+            });
+          }
+        });
+      }
+    } catch (err) {
+      console.warn("Search: โหลดบทความไม่สำเร็จ", err);
+    }
+
+    // 3. หมวดหมู่หลัก
+    const categories = [
       {
         name: "กระดูกและข้อต่อ",
         type: "category",
@@ -744,16 +727,22 @@ class MyHeader extends HTMLElement {
         url: "/shop/?category=skin-aging",
       },
       {
-        name: "ดวงตา",
+        name: "ดวงตาและการมองเห็น",
         type: "category",
         tag: "ตาแห้ง, ตาพร่ามัว, กรองแสงสีฟ้า, สายตา, โรคต้อ",
         url: "/shop/?category=eyes-ears",
       },
       {
-        name: "การได้ยิน",
+        name: "หูและการได้ยิน",
         type: "category",
         tag: "ฟื้นฟูประสาทหู, หูอื้อตามวัย, การได้ยิน, เสียงวิ้งในหู, บ้านหมุน",
-        url: "/shop/?category=eyes-ears",
+        url: "/shop/?category=brain-nervous",
+      },
+      {
+        name: "สมองและระบบประสาท",
+        type: "category",
+        tag: "สมองและระบบประสาท, ฟื้นฟูประสาทหู, หูอื้อตามวัย, การได้ยิน, เสียงวิ้งในหู, บ้านหมุน",
+        url: "/shop/?category=brain-nervous",
       },
       {
         name: "ลำไส้และการขับถ่าย",
@@ -762,77 +751,49 @@ class MyHeader extends HTMLElement {
         url: "/shop/?category=gut-digestive",
       },
       {
-        name: "ความงาม",
+        name: "ผิวพรรณและความงาม",
         type: "category",
         tag: "ผิวกระจ่างใส, ชะลอวัย, ออร่า, สุขภาพผิว, ลดริ้วรอย, ฝ้ากระ",
         url: "/shop/?category=skin-aging",
       },
       {
-        name: "สุขภาพเพศชาย",
+        name: "สุขภาพผู้ชาย",
         type: "category",
         tag: "เพิ่มพละกำลัง, ฟื้นฟูกำลัง, สมดุลฮอร์โมนชาย, ต่อมลูกหมาก, ปัสสาวะ",
         url: "/shop/?category=mens-health",
       },
-
       {
-        name: "ลุกก็โอย นั่งก็โอย เจ็บหัวเข่าแปล๊บๆ... สัญญาณข้อเข่าเสื่อม",
-        type: "article",
-        tag: "บทความ, กระดูก, ข้อเข่า, ปวดเข่า, ข้อเสื่อม, ข้อเข่าเสื่อม",
-        url: "/articles/article1.html",
-      },
-      {
-        name: "หน้าจอมือถือทำลายดวงตามากกว่าที่คิด วิธีดูแลตาพร่ามัว-ตาแห้งเรื้อรัง",
-        type: "article",
-        tag: "บทความ, ดวงตา, สายตา, ตาพร่ามัว, ตาแห้ง, แสงสีฟ้า",
-        url: "/articles/article2.html",
-      },
-      {
-        name: "หูอื้อ ฟังไม่ชัด คุยไม่รู้เรื่อง... สัญญาณเตือนประสาทหูเสื่อมตามวัย",
-        type: "article",
-        tag: "บทความ, การได้ยิน, หูอื้อ, ฟังไม่ชัด, ประสาทหูเสื่อม",
-        url: "/articles/article3.html",
-      },
-      {
-        name: "พฤติกรรมนั่งเล่นมือถือในห้องน้ำ ตัวการกระตุ้นริดสีดวงทวารหนัก",
-        type: "article",
-        tag: "บทความ, ลำไส้, ขับถ่าย, ริดสีดวง, ริดสีดวงทวาร",
-        url: "/articles/article4.html",
-      },
-      {
-        name: "เช็ก 3 พฤติกรรมยิ่งแก้ ยิ่งท้องผูก! เผยวิธีใหม่ช่วยให้ขับถ่ายง่าย",
-        type: "article",
-        tag: "บทความ, ท้องผูก, ขับถ่าย, ลำไส้, ปรับสมดุลลำไส้, ดีท็อกซ์",
-        url: "/articles/article5.html",
-      },
-      {
-        name: "ไม่อยากกินยาคุมเบาหวานไปตลอดชีวิต? เผย 5 สมุนไพรธรรมชาติ",
-        type: "article",
-        tag: "บทความ, เบาหวาน, คุมเบาหวาน, คุมน้ำตาล, ลดน้ำตาล",
-        url: "/articles/article6.html",
-      },
-      {
-        name: "สัญญาณเตือนความดันโลหิตสูง วิธีสังเกตอาการ โดยไม่ต้องใช้เครื่องวัด",
-        type: "article",
-        tag: "บทความ, ความดัน, ความดันโลหิตสูง, หัวใจ, หลอดเลือด",
-        url: "/articles/article7.html",
-      },
-      {
-        name: "ลดน้ำหนักแบบคนขี้เกียจ 5 เคล็ดลับเบิร์นไขมันเก่า",
-        type: "article",
-        tag: "บทความ, ลดน้ำหนัก, เบิร์นไขมัน, ไขมัน, หุ่นลีน",
-        url: "/articles/article8.html",
-      },
-      {
-        name: "เสื่อมสมรรถภาพ ปัสสาวะแสบขัด เจาะลึกปัญหาต่อมลูกหมากโต",
-        type: "article",
-        tag: "บทความ, สุขภาพชาย, ต่อมลูกหมาก, ต่อมลูกหมากโต, ปัสสาวะแสบขัด, สมรรถภาพ",
-        url: "/articles/article9.html",
-      },
+        name: "ระบบภูมิคุ้มกัน",
+        type: "category",
+        tag: "สมองและระบบประสาท, ฟื้นฟูประสาทหู, หูอื้อตามวัย, การได้ยิน, เสียงวิ้งในหู, บ้านหมุน , ความดัน, ไขมันในเลือด, สุขภาพหัวใจ, บำรุงเซลล์ผิว, เล็บเปราะ, สะเก็ดเงิน, เชื้อรา, ผิวหนังและเล็บ, ตาแห้ง, ตาพร่ามัว, กรองแสงสีฟ้า, สายตา, โรคต้อ, ปวดเข่า, ข้อเข่าเสื่อม, กระดูกเสื่อม, เพิ่มน้ำเลี้ยงข้อ",
+        url: "/shop/?category=immunity",
+      }
     ];
+
+    const finalData = [...dynamicItems, ...categories];
+    // บันทึก Cache เฉพาะตอนที่โหลดสินค้าสำเร็จแล้วเท่านั้น
+    if (productsLoaded) {
+      this.cachedSearchData = finalData;
+    }
+    return finalData;
+  }
+
+  initSearchSystem() {
+    const input = this.querySelector("#searchInput");
+    const resultsContainer = this.querySelector("#searchResults");
 
     if (!input || !resultsContainer) return;
 
-    input.addEventListener("input", (e) => {
+    // โหลดข้อมูลล่วงหน้าตอนผู้ใช้กดคลิกช่องค้นหาครั้งแรก
+    input.addEventListener(
+      "focus",
+      () => {
+        this.loadDynamicSearchData();
+      },
+      { once: true },
+    );
+
+    input.addEventListener("input", async (e) => {
       const rawQuery = e.target.value.trim().toLowerCase();
 
       if (rawQuery.length === 0) {
@@ -841,14 +802,14 @@ class MyHeader extends HTMLElement {
         return;
       }
 
+      const searchData = await this.loadDynamicSearchData();
+
       // 🔹 1. แยกข้อความค้นหาออกเป็น Keywords แต่ละคำ (ตัดช่องว่าง)
       const keywords = rawQuery.split(/\s+/).filter((word) => word.length > 0);
 
       // 🔹 2. ค้นหาแบบ Keyword (ทุก Keyword ต้องมีอยู่ใน name หรือ tag)
       let filtered = searchData.filter((item) => {
         const itemText = `${item.name} ${item.tag}`.toLowerCase();
-
-        // เช็กว่าทุกคำที่พิมพ์มา มีปรากฏอยู่ในข้อมูลของชิ้นนั้น ๆ หรือไม่
         return keywords.every((keyword) => itemText.includes(keyword));
       });
 
@@ -859,42 +820,21 @@ class MyHeader extends HTMLElement {
 
         const getScore = (name, tag) => {
           let score = 0;
+          if (name === rawQuery) score += 1000;
+          else if (name.startsWith(rawQuery)) score += 500;
+          else if (name.includes(rawQuery)) score += 100;
 
-          // 1. ความสำคัญสูงสุด: ตรงกันเป๊ะ (เช่น พิมพ์ Astin เจอ Astin)
-          if (name === rawQuery) {
-            score += 1000;
-          }
-          // 2. ความสำคัญรองลงมา: ชื่อขึ้นต้นด้วยคำที่พิมพ์ (พิมพ์ A เจอ Andicellix ก่อน)
-          else if (name.startsWith(rawQuery)) {
-            score += 500;
-          }
-          // 3. มีคำที่พิมพ์ เป็นส่วนหนึ่งของชื่อสินค้า (พิมพ์ ธิซิน เจอ Carthisin (คาร์ธิซิน))
-          else if (name.includes(rawQuery)) {
-            score += 100;
-          }
-
-          // 4. ตรวจสอบ Keyword ย่อยๆ ในชื่อและ Tag
           keywords.forEach((word) => {
-            // ถ้า Keyword อยู่ในชื่อสินค้า ให้คะแนนมากกว่า Tag
             if (name.includes(word)) score += 10;
-            // ถ้า Keyword อยู่ใน Tag
             if (tag.toLowerCase().includes(word)) score += 3;
           });
-
-          // 5. โบนัส: เรียงตามตัวอักษร หากคะแนนเท่ากัน
-          // (เผื่อพิมพ์ A แล้วเจอ Andicellix กับ Astin จะได้เรียงตาม ABC)
           return score;
         };
 
         const scoreA = getScore(aName, a.tag);
         const scoreB = getScore(bName, b.tag);
 
-        if (scoreB !== scoreA) {
-          return scoreB - scoreA; // เรียงตามคะแนนมากไปน้อย
-        } else {
-          // ถ้าคะแนนเท่ากัน ให้เรียงตามตัวอักษร (A-Z)
-          return aName.localeCompare(bName);
-        }
+        return scoreB !== scoreA ? scoreB - scoreA : aName.localeCompare(bName);
       });
 
       // 🔹 4. เรนเดอร์ผลลัพธ์
