@@ -1230,6 +1230,30 @@ body.article-detail-page {
     color: #d97706;
 }
 
+/* โทนสีแดง (เข้าชุดกับ .lipid-badge.good-4) */
+.lipid-card.tone-red {
+    background: linear-gradient(135deg, #fff5f5 0%, #fee2e2 100%);
+    border-color: #fecaca;
+    border-left-color: #d90606;
+}
+
+/* โทนสีชมพู-บานเย็น (เข้าชุดกับ .lipid-badge.good-5) */
+.lipid-card.tone-pink {
+    background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%);
+    border-color: #f5d0fe;
+    border-left-color: #d9069a;
+}
+
+.lipid-badge.good-4 {
+    background: #fd8a8a;
+    color: #d90606;
+}
+
+.lipid-badge.good-5 {
+    background: #fd8af7;
+    color: #d9069a;
+}
+
 /* การ์ดหุ้มตาราง */
 .wl-compare-card {
     background: #ffffff;
@@ -2214,4 +2238,87 @@ body.article-detail-page {
   font-size: 16px;
   color: #007514;
   line-height: 1.75;
+}
+
+/* ===================================================
+HEALTH GOALS CARD GRID (แทนตาราง)
+=================================================== */
+.health-goals-section {
+    margin: 32px 0;
+}
+
+.health-goals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.goal-card {
+    background: #ffffff;
+    border: 1px solid #e2ece6;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.goal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(13, 92, 46, 0.08);
+    border-color: rgba(13, 92, 46, 0.28);
+}
+
+.goal-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* โทนสีพาสเทลสำหรับแต่ละการ์ด */
+.goal-icon.tone-green   { background: #dcfce7; color: #15803d; } /* เขียว - แอโรบิก */
+.goal-icon.tone-blue    { background: #dbeafe; color: #1d4ed8; } /* น้ำเงิน - กล้ามเนื้อ */
+.goal-icon.tone-emerald { background: #ffedd5; color: #c2410c; } /* ส้ม - ผักและผลไม้ */
+.goal-icon.tone-amber   { background: #fef3c7; color: #b45309; } /* เหลืองอำพัน - ใยอาหาร */
+.goal-icon.tone-rose    { background: #ffe4e6; color: #be123c; } /* ชมพูแดง - เกลือ */
+.goal-icon.tone-indigo  { background: #f3e8ff; color: #7e22ce; } /* ม่วง - การนอนหลับ */
+
+.goal-content h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+    line-height: 1.4;
+}
+
+.goal-content p {
+    font-size: 0.92rem;
+    color: #475569;
+    margin: 0;
+    line-height: 1.55;
+}
+
+.goal-content p strong {
+    color: #0d5c2e;
+    font-weight: 600;
+}
+
+/* มือถือ: ปรับเป็น 1 คอลัมน์ */
+@media (max-width: 768px) {
+    .health-goals-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .goal-card {
+        padding: 15px 16px;
+    }
 }
