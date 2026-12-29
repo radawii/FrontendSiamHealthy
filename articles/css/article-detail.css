@@ -2322,3 +2322,217 @@ HEALTH GOALS CARD GRID (แทนตาราง)
         padding: 15px 16px;
     }
 }
+
+/* ===================================================
+ARTICLE BOTTOM NAVIGATION (Prev / Next) & RECOMMENDED
+=================================================== */
+.article-bottom-nav-wrapper {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ปุ่มก่อนหน้า / ถัดไป */
+.art-nav-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.art-nav-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid #e2ece6;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #1e293b;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.art-nav-btn.next {
+    text-align: right;
+    align-items: flex-end;
+}
+
+.art-nav-btn:not(.disabled):hover {
+    border-color: #0d5c2e;
+    background: #f0fdf4;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(13, 92, 46, 0.08);
+}
+
+.art-nav-dir {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0d5c2e;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.art-nav-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #334155;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.45;
+}
+
+/* สถานะกดไม่ได้ (จางๆ) */
+.art-nav-btn.disabled {
+    opacity: 0.45;
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+}
+
+.art-nav-btn.disabled .art-nav-dir {
+    color: #64748b;
+}
+
+/* บทความแนะนำ 3 บทล่าสุด */
+.rec-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.rec-section-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rec-section-header h3 i {
+    color: #0d5c2e;
+}
+
+.rec-view-all {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0d5c2e;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.rec-view-all:hover {
+    text-decoration: underline;
+}
+
+.rec-articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.rec-article-card {
+    background: #ffffff;
+    border: 1px solid #e2ece6;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.rec-article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.rec-article-image {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.rec-article-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.rec-article-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(13, 92, 46, 0.9);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.rec-article-content {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rec-article-date {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.rec-article-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* มือถือ */
+@media (max-width: 768px) {
+    .art-nav-container {
+        grid-template-columns: 1fr;
+    }
+
+    .art-nav-btn.next {
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .rec-articles-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+.rec-article-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(13, 92, 46, 0.92) !important;
+    color: #ffffff !important;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
